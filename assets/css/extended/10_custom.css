@@ -1414,3 +1414,68 @@ details > summary + p {
   border-color: #4b5563 !important;
   color: #e5e7eb !important;
 }
+/* Eigenständig nutzbare Kurzfassungen im Blog */
+.post-content .document-card {
+  background: var(--document-paper);
+  color: var(--text-main);
+  border: 1px solid var(--document-accent);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-block: var(--space-xl);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  scroll-margin-top: 5rem;
+}
+
+.document-card > header {
+  margin-bottom: var(--space-m);
+  text-align: center;
+  font-size: .95em;
+  line-height: 1.7;
+}
+
+.document-card > header strong {
+  font-size: 1.28em;
+  line-height: 1.3;
+  color: var(--document-accent);
+}
+
+.document-card > ol > li::marker {
+  color: var(--document-accent);
+  font-weight: bold;
+}
+
+.document-card > header,
+.document-card > ol {
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid color-mix(in srgb, var(--document-accent) 35%, transparent);
+}
+
+.post-content .document-card > ol > li + li {
+  margin-top: var(--space-m);
+}
+
+.document-card > ol + p {
+  font-size: .9em;
+}
+
+.document-card .document-copy {
+  display: block;
+  margin: var(--space-m) auto 0;
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-soft);
+  color: var(--document-accent);
+  font-size: .9em;
+  cursor: pointer;
+}
+
+.document-card .document-copy:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+@media print {
+  .document-card .document-copy { display: none; }
+  .document-card li { break-inside: avoid; }
+}

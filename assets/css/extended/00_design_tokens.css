@@ -31,6 +31,9 @@
 
 :root {
 
+  --document-paper: #fffdf5;
+  --document-accent: var(--uni-blau);
+
   /* Primärmarke */
   --uni-blau: #014A99;                 /* rgb(1, 74, 153) */
 
@@ -114,6 +117,11 @@
    7. Dark Mode (Token-Überschreibungen)
    Nur Farbwerte, keine Layout-Änderungen
    ----------------------------------------------------------- */
+
+:is(body.dark, [data-theme="dark"]) {
+  --document-paper: #192536;
+  --document-accent: #a7ceff;
+}
 
 [data-theme="dark"] {
 

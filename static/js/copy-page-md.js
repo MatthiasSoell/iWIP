@@ -82,6 +82,33 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
+  // Dieselbe Markdown-Quelle wie beim Seitenexport, auf eine Karte begrenzt.
+  document.querySelectorAll("section.document-card[id]").forEach(card => {
+    const raw = document.getElementById("md-rawcontent")?.textContent;
+    if (!raw) return;
+    const source = decodeHTMLEntities(raw);
+    const block = Array.from(source.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi))
+      .find(match => match[1].includes('id="' + card.id + '"'));
+    if (!block) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "document-copy";
+    button.setAttribute("aria-live", "polite");
+    const label = "📋 Kurzfassung als Markdown kopieren";
+    button.textContent = label;
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      const ok = await copyText(normalizeForCopy(block[2]));
+      button.textContent = ok ? "✓ Kopiert" : "Kopieren fehlgeschlagen";
+      setTimeout(() => {
+        button.textContent = label;
+        button.disabled = false;
+      }, 1800);
+    });
+    card.appendChild(button);
+  });
+
   let busy = false;
 
   btn.addEventListener("click", async function () {
@@ -110,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
-      return true;a
+      return true;
     } catch (e) {
       try {
         fallbackCopy(text);
@@ -161,6 +188,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // Agenda-Wrapper entfernen (Inhalt bleibt)
     s = s.replace(/<div class="agenda">\s*/g, "");
     s = s.replace(/\s*<\/div>\s*/g, "\n");
+
+    s = s.replace(/<header>\s*(<strong>[^\n]*?<time\b[^>]*>[\s\S]*?)<\/header>/gi,
+      (_, header) => "## " + header.replace(/<\/?time\b[^>]*>/gi, "").replace(/<br\s*\/?>/i, "\n\n"));
 
     // <details>/<summary> in Markdown umwandeln (lesbar, ohne HTML)
     // summary als "🔽 ..." und Inhalt danach normal
@@ -262,7 +292,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
+    try {
+      if (!document.execCommand("copy")) throw new Error("Copy failed");
+    } finally {
+      ta.remove();
+    }
   }
 });
