@@ -218,12 +218,7 @@ Der Status beschreibt den **Entwicklungsstand** einer Lehr-Lern-Einheit.
 
 Die Reifegrade sind:
 
-| Symbol | Bezeichnung | Bedeutung |
-|--------|------------|-----------|
-| 🟡 | **Entwurf** | Die Einheit befindet sich noch im Aufbau. Struktur oder Inhalte können sich ändern. |
-| 🟠 | **In Erprobung** | Die Einheit wird aktuell in der Lehre eingesetzt und weiterentwickelt. |
-| 🔵 | **Stabil** | Die Einheit wurde mehrfach eingesetzt und ist zuverlässig nutzbar. |
-| 🟢 | **Didaktisch abgestimmt** | Die Einheit ist didaktisch konsolidiert und reflektiert ausgearbeitet. |
+{{% oer_status %}}
 
 ### Wichtiger Hinweis
 

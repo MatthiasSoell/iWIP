@@ -30,6 +30,9 @@
    ----------------------------------------------------------- */
 
 :root {
+  --oer-tooltip-bg: #222;
+  --oer-tooltip-text: #fff;
+  --oer-tooltip-highlight: rgb(255 255 255 / 15%);
 
   --document-paper: #fffdf5;
   --document-accent: var(--uni-blau);
@@ -119,6 +122,8 @@
    ----------------------------------------------------------- */
 
 :is(body.dark, [data-theme="dark"]) {
+  --oer-tooltip-bg: #0f1216;
+  --oer-tooltip-text: #e7eaf0;
   --document-paper: #192536;
   --document-accent: #a7ceff;
 }

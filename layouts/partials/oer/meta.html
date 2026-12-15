@@ -2,6 +2,7 @@
 {{- $oer := $p.oer -}}
 
 {{- if and $oer $oer.is_oer -}}
+{{- $status := where site.Data.oer_status "id" $oer.status -}}
 
 <script id="md-rawcontent" type="text/plain">{{ .RawContent }}</script>
 
@@ -34,7 +35,7 @@
 {{- end }}
 
 - <span class="content-emoji">🧩</span> **Version:** {{ $oer.version | default "–" }}
-- <span class="content-emoji">🚦</span> **Status:** {{ if eq $oer.status "draft" -}}🟡 Entwurf{{- else if eq $oer.status "pilot" -}}🟠 In Erprobung{{- else if eq $oer.status "stable" -}}🔵 Stabil{{- else if eq $oer.status "aligned" -}}🟢 Didaktisch abgestimmt{{- else -}}–{{- end }}
+- <span class="content-emoji">🚦</span> **Status:** {{ range $status }}{{ .icon }} {{ .label }}{{ else }}–{{ end }}
 
 - <span class="content-emoji">🧾</span> **Zitiervorschlag:** {{ with $oer.creators }}{{ range $i, $c := . }}{{ if $i }}, {{ end }}{{ $c.family_name }}, {{ $c.given_name }}{{ end }}{{ end }} ({{ .Date.Format "2006" }}). {{ .Title }}. {{ with $oer.source }}{{ .label }}{{ else }}SciBlog iWIP{{ end }}. {{ .Permalink }} (Lizenz: {{ with $oer.license }}{{ .label }}{{ else }}–{{ end }})
 </script>
@@ -132,30 +133,62 @@
       <div class="oer-row">
         <span class="oer-meta-label"><span class="content-emoji">🚦</span> Status: </span>
 
-        {{ with $oer.status }}
-          {{- $label := "" -}}
-          {{- $tooltip := "" -}}
-          {{- if eq . "draft" -}}
-            {{- $label = "Entwurf" -}}
-            {{- $tooltip = "Diese Lehr-Lern-Einheit befindet sich noch im Aufbau." -}}
-          {{- else if eq . "pilot" -}}
-            {{- $label = "In Erprobung" -}}
-            {{- $tooltip = "Diese Lehr-Lern-Einheit wird aktuell in der Lehre erprobt." -}}
-          {{- else if eq . "stable" -}}
-            {{- $label = "Stabil" -}}
-            {{- $tooltip = "Diese Lehr-Lern-Einheit ist didaktisch erprobt und zuverlässig einsetzbar." -}}
-          {{- else if eq . "aligned" -}}
-            {{- $label = "Didaktisch abgestimmt" -}}
-            {{- $tooltip = "Diese Lehr-Lern-Einheit ist didaktisch konsolidiert und reflektiert abgeschlossen." -}}
-          {{- end -}}
-
-          <span class="oer-status {{ . }}"
-                data-tooltip="{{ $tooltip }}"
-                tabindex="0">
-            {{ if eq . "draft" }}🟡{{ else if eq . "pilot" }}🟠{{ else if eq . "stable" }}🔵{{ else if eq . "aligned" }}🟢{{ end }}
-            {{ $label }}
-          </span>
-        {{ end }}
+        {{ range $status }}
+          <button type="button" class="oer-status {{ .id }}" popovertarget="oer-levels"
+                  aria-describedby="oer-levels">{{ .icon }} {{ .label }}</button>
+          <div id="oer-levels" popover role="tooltip">
+            {{ range site.Data.oer_status }}
+              <div class="oer-level"{{ if eq .id $oer.status }} aria-current="true"{{ end }}>
+                <span>{{ .icon }} {{ .label }}</span>
+                <span>{{ .description }}</span>
+              </div>
+            {{ end }}
+            <em>Der Reifegrad beschreibt den Entwicklungsstand und stellt kein Qualitätsranking dar.</em>
+          </div>
+          <script>
+            (() => {
+              const panel = document.getElementById('oer-levels');
+              const badge = panel.previousElementSibling;
+              let timer;
+              function position() {
+                if (!panel.matches(':popover-open')) return;
+                const rect = badge.getBoundingClientRect();
+                const above = rect.top - 10;
+                const below = innerHeight - rect.bottom - 10;
+                panel.style.maxHeight = Math.max(above, below) - 8 + 'px';
+                panel.style.top = (above >= panel.offsetHeight || above >= below
+                  ? above - panel.offsetHeight : rect.bottom + 10) + 'px';
+                const left = rect.left + (rect.width - panel.offsetWidth) / 2;
+                panel.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - panel.offsetWidth - 8)) + 'px';
+              }
+              function show() {
+                clearTimeout(timer);
+                panel.showPopover();
+                position();
+              }
+              function leave() {
+                timer = setTimeout(() => {
+                  if (!badge.matches(':hover, :focus-visible') && !panel.matches(':hover')) panel.hidePopover();
+                }, 180);
+              }
+              badge.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse') show();
+              });
+              badge.addEventListener('focus', () => {
+                if (badge.matches(':focus-visible')) show();
+              });
+              badge.addEventListener('blur', leave);
+              for (const element of [badge, panel]) {
+                element.addEventListener('pointerleave', e => {
+                  if (e.pointerType === 'mouse') leave();
+                });
+              }
+              panel.addEventListener('toggle', position);
+              window.addEventListener('resize', position);
+              window.addEventListener('scroll', position, { passive: true });
+            })();
+          </script>
+        {{ else }}–{{ end }}
 
       </div>
 

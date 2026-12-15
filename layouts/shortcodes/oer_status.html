@@ -1,0 +1,5 @@
+| Symbol | Bezeichnung | Bedeutung |
+|--------|------------|-----------|
+{{ range site.Data.oer_status -}}
+| {{ .icon }} | **{{ .label }}** | {{ .description }} |
+{{ end -}}

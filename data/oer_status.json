@@ -1,0 +1,26 @@
+[
+  {
+    "id": "draft",
+    "icon": "🟡",
+    "label": "Entwurf",
+    "description": "Die Einheit befindet sich noch im Aufbau. Struktur oder Inhalte können sich ändern."
+  },
+  {
+    "id": "pilot",
+    "icon": "🟠",
+    "label": "In Erprobung",
+    "description": "Die Einheit wird aktuell in der Lehre eingesetzt und weiterentwickelt."
+  },
+  {
+    "id": "stable",
+    "icon": "🔵",
+    "label": "Stabil",
+    "description": "Die Einheit wurde mehrfach eingesetzt und ist zuverlässig nutzbar."
+  },
+  {
+    "id": "aligned",
+    "icon": "🟢",
+    "label": "Didaktisch abgestimmt",
+    "description": "Die Einheit ist didaktisch konsolidiert und reflektiert ausgearbeitet."
+  }
+]

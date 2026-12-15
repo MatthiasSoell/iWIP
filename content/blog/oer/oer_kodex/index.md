@@ -93,7 +93,7 @@ oer:
 
 {{< oer-meta >}}
 
-*Mein Weg zu freien Bildungsmaterialien und meinem persönlichen OER-Kodex*
+## Mein Weg zu freien Bildungsmaterialien und meinem persönlichen OER-Kodex
 
 <span class="content-emoji">💭</span> **Wie hältst Du es eigentlich selbst mit dem Kodex, an dem Du mitgeschrieben hast?**
 
