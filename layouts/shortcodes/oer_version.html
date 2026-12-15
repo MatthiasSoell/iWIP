@@ -1,0 +1,5 @@
+{{ range site.Data.oer_version -}}
+- **{{ .label }}**{{ "  " }}
+  {{ .description }}
+
+{{ end -}}

@@ -1,0 +1,12 @@
+[
+  {
+    "label": "X (Hauptversion)",
+    "short": "Grundlegende Änderungen, etwa an Zielgruppe oder Aufbau.",
+    "description": "Eine neue Hauptversion (z. B. 2.0) bedeutet eine grundlegende didaktische Überarbeitung, etwa eine neue Zielgruppe, eine veränderte Struktur oder eine konzeptionelle Neuausrichtung."
+  },
+  {
+    "label": "Y (Unterversion)",
+    "short": "Ergänzungen, Präzisierungen oder kleinere Anpassungen.",
+    "description": "Unterversionen (z. B. 1.1, 1.2) markieren inhaltliche Ergänzungen, Präzisierungen, sprachliche Überarbeitungen oder kleinere didaktische Anpassungen."
+  }
+]

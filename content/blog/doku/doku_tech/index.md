@@ -202,11 +202,7 @@ Um diesen Entwicklungsprozess transparent zu machen, werden zwei unterschiedlich
 
 Die Version beschreibt **Veränderungen an der Struktur oder am Inhalt** einer Einheit.
 
-- **X (Hauptversion)**  
-  Eine neue Hauptversion (z. B. 2.0) bedeutet eine grundlegende didaktische Überarbeitung, etwa eine neue Zielgruppe, eine veränderte Struktur oder eine konzeptionelle Neuausrichtung.
-
-- **Y (Unterversion)**  
-  Unterversionen (z. B. 1.1, 1.2) markieren inhaltliche Ergänzungen, Präzisierungen, sprachliche Überarbeitungen oder kleinere didaktische Anpassungen.
+{{% oer_version %}}
 
 Die Version macht sichtbar, **was sich verändert hat**.
 

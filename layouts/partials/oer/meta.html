@@ -127,67 +127,40 @@
 
       <div class="oer-row">
         <span class="oer-meta-label"><span class="content-emoji">🧩</span> Version:</span>
-        <span class="oer-meta-value">{{ $oer.version | default "–" }}</span>
+        {{ with $oer.version }}
+          <button type="button" class="oer-badge" popovertarget="oer-version"
+                  aria-describedby="oer-version">{{ . }}</button>
+          <div id="oer-version" class="oer-tooltip" popover role="tooltip">
+            <div class="oer-tooltip-row oer-current-version">
+              <span>Version {{ . }}</span>
+              <span>X.Y steht für Haupt- und Unterversion.</span>
+            </div>
+            {{ range site.Data.oer_version }}
+              <div class="oer-tooltip-row">
+                <span>{{ .label }}</span>
+                <span>{{ .short }}</span>
+              </div>
+            {{ end }}
+          </div>
+        {{ else }}–{{ end }}
       </div>
 
       <div class="oer-row">
         <span class="oer-meta-label"><span class="content-emoji">🚦</span> Status: </span>
 
         {{ range $status }}
-          <button type="button" class="oer-status {{ .id }}" popovertarget="oer-levels"
+          <button type="button" class="oer-badge oer-status {{ .id }}" popovertarget="oer-levels"
                   aria-describedby="oer-levels">{{ .icon }} {{ .label }}</button>
-          <div id="oer-levels" popover role="tooltip">
+          <div id="oer-levels" class="oer-tooltip" popover role="tooltip">
             {{ range site.Data.oer_status }}
-              <div class="oer-level"{{ if eq .id $oer.status }} aria-current="true"{{ end }}>
+              <div class="oer-tooltip-row"{{ if eq .id $oer.status }} aria-current="true"{{ end }}>
                 <span>{{ .icon }} {{ .label }}</span>
                 <span>{{ .description }}</span>
               </div>
             {{ end }}
             <em>Der Reifegrad beschreibt den Entwicklungsstand und stellt kein Qualitätsranking dar.</em>
           </div>
-          <script>
-            (() => {
-              const panel = document.getElementById('oer-levels');
-              const badge = panel.previousElementSibling;
-              let timer;
-              function position() {
-                if (!panel.matches(':popover-open')) return;
-                const rect = badge.getBoundingClientRect();
-                const above = rect.top - 10;
-                const below = innerHeight - rect.bottom - 10;
-                panel.style.maxHeight = Math.max(above, below) - 8 + 'px';
-                panel.style.top = (above >= panel.offsetHeight || above >= below
-                  ? above - panel.offsetHeight : rect.bottom + 10) + 'px';
-                const left = rect.left + (rect.width - panel.offsetWidth) / 2;
-                panel.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - panel.offsetWidth - 8)) + 'px';
-              }
-              function show() {
-                clearTimeout(timer);
-                panel.showPopover();
-                position();
-              }
-              function leave() {
-                timer = setTimeout(() => {
-                  if (!badge.matches(':hover, :focus-visible') && !panel.matches(':hover')) panel.hidePopover();
-                }, 180);
-              }
-              badge.addEventListener('pointerenter', e => {
-                if (e.pointerType === 'mouse') show();
-              });
-              badge.addEventListener('focus', () => {
-                if (badge.matches(':focus-visible')) show();
-              });
-              badge.addEventListener('blur', leave);
-              for (const element of [badge, panel]) {
-                element.addEventListener('pointerleave', e => {
-                  if (e.pointerType === 'mouse') leave();
-                });
-              }
-              panel.addEventListener('toggle', position);
-              window.addEventListener('resize', position);
-              window.addEventListener('scroll', position, { passive: true });
-            })();
-          </script>
+
         {{ else }}–{{ end }}
 
       </div>
@@ -195,6 +168,49 @@
     </div>
 
   </div>
+
+    <script>
+      document.currentScript.closest('.oer-meta').querySelectorAll('.oer-tooltip').forEach(panel => {
+        const badge = panel.previousElementSibling;
+        let timer;
+        function position() {
+          if (!panel.matches(':popover-open')) return;
+          const rect = badge.getBoundingClientRect();
+          const above = rect.top - 10;
+          const below = innerHeight - rect.bottom - 10;
+          panel.style.maxHeight = Math.max(above, below) - 8 + 'px';
+          panel.style.top = (above >= panel.offsetHeight || above >= below
+            ? above - panel.offsetHeight : rect.bottom + 10) + 'px';
+          const left = rect.left + (rect.width - panel.offsetWidth) / 2;
+          panel.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - panel.offsetWidth - 8)) + 'px';
+        }
+        function show() {
+          clearTimeout(timer);
+          panel.showPopover();
+          position();
+        }
+        function leave() {
+          timer = setTimeout(() => {
+            if (!badge.matches(':hover, :focus-visible') && !panel.matches(':hover')) panel.hidePopover();
+          }, 180);
+        }
+        badge.addEventListener('pointerenter', e => {
+          if (e.pointerType === 'mouse') show();
+        });
+        badge.addEventListener('focus', () => {
+          if (badge.matches(':focus-visible')) show();
+        });
+        badge.addEventListener('blur', leave);
+        for (const element of [badge, panel]) {
+          element.addEventListener('pointerleave', e => {
+            if (e.pointerType === 'mouse') leave();
+          });
+        }
+        panel.addEventListener('toggle', position);
+        window.addEventListener('resize', position);
+        window.addEventListener('scroll', position, { passive: true });
+      });
+    </script>
 
   {{/* ----------------------------
      🧾 So zitieren (APA-7-nah)

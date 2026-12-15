@@ -683,8 +683,8 @@ article.post-single{
   }
 }
 
-/* OER Status Badge + Tooltip */
-.oer-status{
+/* OER Version und Status */
+.oer-badge{
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -728,17 +728,17 @@ article.post-single{
 }
 
 /* Hover & Fokus */
-.oer-status:hover{
+.oer-badge:hover{
   box-shadow: 0 0 0 3px var(--btn-glass-halo), var(--shadow-soft);
 }
 
-.oer-status:focus,
-.oer-status:focus-visible{
+.oer-badge:focus,
+.oer-badge:focus-visible{
   outline: 2px solid color-mix(in srgb, var(--uni-blau) 70%, transparent);
   outline-offset: 2px;
 }
 
-#oer-levels {
+.oer-tooltip {
   position: fixed;
   inset: auto;
   margin: 0;
@@ -758,33 +758,38 @@ article.post-single{
   overflow: auto;
 }
 
-.oer-level {
+#oer-version {
+  --oer-label-width: 9em;
+}
+
+.oer-tooltip-row {
   display: grid;
-  grid-template-columns: 35% 1fr;
+  grid-template-columns: var(--oer-label-width, 35%) 1fr;
   gap: 0.5rem;
   padding: 0.45rem;
 }
 
-.oer-level[aria-current] {
+.oer-tooltip-row[aria-current],
+.oer-current-version {
   background: var(--oer-tooltip-highlight);
   border-radius: var(--radius-soft);
   font-weight: 700;
 }
 
-#oer-levels em {
+.oer-tooltip em {
   display: block;
   padding: 0.45rem;
 }
 
 @media (max-width: 480px) {
-  .oer-level {
+  .oer-tooltip-row {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
 }
 
 /* Dark Mode */
-[data-theme="dark"] .oer-status{
+[data-theme="dark"] .oer-badge{
   background: color-mix(in srgb, var(--btn-glass-bg) 70%, transparent);
   border-color: color-mix(in srgb, var(--uni-blau) 35%, transparent);
 }
@@ -851,8 +856,8 @@ body.dark .oer-meta .oer-cite .oer-meta-value {
   line-height: 1.35;
 }
 
-/* Status-Badge (Dein <span class="oer-status pilot"> … ) */
-body.dark .oer-meta .oer-status {
+/* Badges für Version und Status */
+body.dark .oer-meta .oer-badge {
   background: #222831;
   border: 1px solid #384252;
   color: #eef2f7;
@@ -1382,7 +1387,7 @@ details > summary + p {
 }
 
 /* Status-Badge und ähnliche Inline-Elemente */
-:is(body.dark, [data-theme="dark"]) .oer-meta .oer-status {
+:is(body.dark, [data-theme="dark"]) .oer-meta .oer-badge {
   background-color: #1f2937 !important;
   border-color: #4b5563 !important;
   color: #e5e7eb !important;
