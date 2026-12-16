@@ -3,7 +3,8 @@
 This file only connects Codex to the existing agent specification. It does not add
 new pedagogical rules.
 
-Für didaktische Planung (auch `/PLAN`), die Fortführung eines benannten
+Für didaktische Planung (auch `/PLAN` und die natürlichsprachliche
+Initialisierung des Planungsagenten), die Fortführung eines benannten
 Planungsfalls sowie `BLOG GO`, `BLOG FINAL`, `REVEAL GO`, `REVEAL FINAL`,
 `LITERATUR GO` und `LITERATUR RECHERCHE GO`
 lies und verwende [.agents/skills/iwip-planungsagent/SKILL.md](.agents/skills/iwip-planungsagent/SKILL.md).

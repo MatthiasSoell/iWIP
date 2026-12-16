@@ -34,7 +34,8 @@ Journals richten sich nach dem PLAN-Core. Verwende das dort genannte
 Hilfsskript nur für den freigegebenen Fall. Suche nicht projektweit nach
 Journalen.
 
-Fallpfade beziehen sich auf den von der Lehrperson benannten Arbeitsbereich.
+Bei neuen Fällen gilt ohne expliziten Arbeitsordner die iWIP-Standardablage
+gemäß PLAN-Core. Prüfe die Journalanlage schon beim ersten Planungszug.
 Bei einer iWIP-Publikation beziehen sich `content/`, `public/`,
 `project_governance/`, die Hugo-Konfiguration und Buildbefehle auf den
 iWIP-Repository-Stamm. Die dialogische Planung funktioniert mit dem Paket

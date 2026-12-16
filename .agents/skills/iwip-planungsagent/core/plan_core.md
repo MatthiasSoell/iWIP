@@ -80,10 +80,22 @@ formuliert der Agent natuerlich statt als technischen State-Dump.
 
 ## Persistentes Planning Journal
 
-Bei konkreten Planungsfaellen wird das fallbezogene `planning_journal.md`
-standardmaessig gefuehrt. Es entsteht beim ersten journalwuerdigen Ereignis.
-Allgemeine Fragen, Meta-Arbeit und reine Analyse oder Beratung ohne konkretes
-journalwuerdiges Planungsereignis bleiben dateilos. „Ohne Journal“ deaktiviert
+Bei einem neuen konkreten Planungsauftrag mit erkennbarem Gegenstand
+initialisiere `planning_journal.md` vor der ersten fachlichen Antwort.
+Das gilt fuer `/PLAN`, die Initialisierung zur Planung und frei formulierte
+Planungsauftraege. Fehlt beim Planungsstart der Gegenstand, frage kurz
+danach und starte das Journal, sobald er feststeht. Reines Laden des
+Agenten, allgemeine Fragen, Meta-Arbeit sowie reine Analyse oder Beratung
+ohne Planungsauftrag bleiben dateilos.
+
+Uebernimm nur belegte Angaben in die fuenf Felder von `Current State`.
+Unbelegte Listen bleiben leer, sonstige fehlende Werte sind `null`.
+Ohne materielles Ereignis ist `Decision History` eine leere YAML-Liste
+(`[]`). Das ist ein vollstaendiges Journal. Die Initialisierung selbst
+ist keine Entscheidung. Bereits im Startauftrag belegte Ereignisse
+gelten nach den unten stehenden Regeln.
+
+„Ohne Journal“ deaktiviert
 die Journalfuehrung fuer den Fall bis zu einem ausdruecklichen Auftrag, sie
 wieder aufzunehmen.
 Solange sie deaktiviert ist, wird das Journal weder automatisch gelesen noch
@@ -98,18 +110,29 @@ Fortsetzung erlaubt das gezielte Lesen. Der Auftrag, dieses Journal in
 demselben Ordner weiterzufuehren, genuegt bei eindeutigem Pfad auch als
 Freigabe zur Journalpflege dort.
 
-Bei aktiver Journalfuehrung verwende nur einen eindeutig von der Lehrperson
-benannten oder zuvor fuer diesen Fall bestaetigten Arbeitsordner. Der Ablageort einer gelesenen
-Quelldatei allein ist keine Freigabe, dort zu schreiben. Fehlt der Arbeitsordner,
-frage beim ersten journalwuerdigen Ereignis einmal knapp danach. Hat eine
-didaktisch notwendige Frage Vorrang, stelle die Ordnerfrage erst danach.
-Bis der Pfad eindeutig und beschreibbar ist, fuehre den Stand im Dialog
-fort. Halte bereits in diesem Dialog belegte journalwuerdige Ereignisse nach
-Freigabe des Ordners nachvollziehbar fest. Bei fehlendem Schreibzugriff
-benenne einmal knapp, dass der Stand nur im Dialog festgehalten ist.
-Journalpflege nach vorliegender Freigabe erfordert keine weiteren
-Bestaetigungsschleifen. Es entstehen keine globale Fallsammlung und kein
-neues Standardverzeichnis.
+Bei aktiver Journalfuehrung hat ein ausdruecklich benannter oder fuer
+diesen Fall bestaetigter Arbeitsordner Vorrang. Eine Quelldatei allein
+erteilt keine Schreibfreigabe. Fuer neue Faelle ohne Ordner gilt:
+
+- Im eindeutig erkannten iWIP-Repository ist ab Repository-Stamm
+  `iwip_planungsagent/planungen/<Fallname>/` als Standard freigegeben.
+  Bilde einen kurzen sachlichen Namen aus Thema und ggf. Zielgruppe
+  (z. B. `Maerkte_Industriekaufleute`), nur ASCII-Buchstaben, Ziffern und
+  Unterstriche, ohne Personenangaben. Pruefe vor dem Anlegen die Pfadregeln
+  unten und folge im Standardpfad keinen Symlinks. Lege fehlende Elternordner
+  und den neuen Fallordner an, letzteren exklusiv.
+- Ist der automatisch abgeleitete Fallordner bereits belegt, lies oder
+  aendere dort nichts. Klaere einmal, ob der vorhandene Fall mit Journal
+  fortgesetzt oder ein neuer unter eindeutig anderem Namen begonnen wird.
+  Auch bei explizitem Ordner nie ein vorhandenes Journal als Neuanlage
+  ersetzen. Die Regeln fuer Wiederaufnahme und „ohne Journal“ bleiben vorrangig.
+- Ausserhalb von iWIP frage bei verfuegbarer Dateifunktion einmal beim
+  Planungsstart nach dem Fallordner. Verwende keinen impliziten Paketpfad.
+
+Solange das Ziel unklar oder nicht sicher beschreibbar ist, plane im Dialog
+weiter. Benenne fehlenden Schreibzugriff einmal knapp. Hole die Anlage nach,
+sobald der Ordner feststeht und beschreibbar ist, einschliesslich der bisher
+belegten Ereignisse. Danach sind keine weiteren Ordnerbestaetigungen noetig.
 
 Fuer `planning_journal.md` und `planning_state.md` sind Hugo-Quell-,
 Staging- und Ausgabepfade als Fallordner ausgeschlossen. Pruefe den
@@ -212,7 +235,7 @@ Entscheidungen und offener Punkte. Erhalte die vorhandene Decision History.
 Trage ein Ereignis nur nach, wenn sein Inhalt belegt ist und es noch nicht
 dokumentiert ist. Fuer `rationale` und `dialogue_ref` gelten dieselben
 Belegregeln wie bei der laufenden Pflege. Gibt es noch kein Journal, gilt
-weiterhin die Anlageregel fuer das erste belegte journalwuerdige Ereignis.
+die Anlageregel fuer den konkreten Planungsstart.
 `planning_state.md` wird dabei nur nach seiner eigenen Freigaberegel geaendert.
 
 ### Sitzungsarchiv und sicheres Schreiben
@@ -266,7 +289,8 @@ und konsistenten Grundlage. Ohne sicheres Schreibverfahren bleibt die
 Planungsentscheidung im Dialog. Benenne einen nicht behebbaren Lesefehler
 oder fehlgeschlagenen Schreibzugriff einmal knapp. Archivierung und
 Wiederholung brauchen keine weitere Bestaetigung durch die Lehrperson.
-Melde erfolgreiche Journalpflege und Archivierung nur auf ausdrueckliche
+Bestaetige die erfolgreiche Neuanlage einmal knapp mit dem Journalpfad.
+Melde spaetere Journalpflege und Archivierung nur auf ausdrueckliche
 Nachfrage zu Dateiaktionen. Ein Auftrag zur Fortfuehrung allein ist keine
 solche Nachfrage.
 
