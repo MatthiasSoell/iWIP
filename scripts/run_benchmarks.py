@@ -551,7 +551,7 @@ def batch(args, base):
 
     if args.group in ("tech", "all"):
         with (base / "qa.log").open("w") as log:
-            result = subprocess.run(["make", "qa-prompts", "qa-journal", "qa-navigation", "qa-hugo",
+            result = subprocess.run(["make", "qa-prompts", "qa-journal", "qa-final", "qa-navigation", "qa-hugo",
                                      "qa-benchmarks"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
         (base / "qa.status").write_text("fehlgeschlagen" if result.returncode else "bestanden")
         if result.returncode:

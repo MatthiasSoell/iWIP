@@ -20,6 +20,14 @@ class SuiteTests(unittest.TestCase):
                                     repetitions=1, group=None, cli="git", live=True, evaluate=True,
                                     pairwise=False, model="test", effort="medium")
 
+    def test_final_qa(self):
+        self.args.group = "tech"
+        self.args.cases = []
+        with patch.object(suite.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run, \
+                patch.object(suite, "report"):
+            self.assertEqual(suite.batch(self.args, self.root), 1)
+            self.assertIn("qa-final", run.call_args.args[0])
+
     def test_prompts(self):
         for case, size in suite.COUNTS.items():
             turns = suite.prompts(case)

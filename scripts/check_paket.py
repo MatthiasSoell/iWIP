@@ -86,6 +86,19 @@ def check_package(package, repository=None):
                       "tasks/external_handoff.md", "publikation/ablauf.md"):
         if f"`{component}`" not in routing:
             raise ValueError(f"Fehlender Ladeweg in PLAN: {component}")
+    workflow = (package / "publikation/ablauf.md").read_text(encoding="utf-8")
+    for component in ("publikation/check.md", "publikation/templates/blog_template.md",
+                      "publikation/templates/reveal_template.md", "project_governance/content_emoji_policy.md"):
+        if f"`{component}`" not in workflow:
+            raise ValueError(f"Fehlender Ladeweg im Ablauf: {component}")
+    for kind in ("blog", "reveal"):
+        branch = re.search(rf"(?m)^[-*] {kind.upper()} FINAL\b.*(?:\n[ \t]+.*)*", workflow)
+        required = [f"publikation/check_{kind}.md", f"publikation/content_emojis_{kind}.md"]
+        if kind == "blog":
+            required.extend(["publikation/literatur.md", "references/didaktisches_qualitaetsmodell.md"])
+        for component in required:
+            if not branch or f"`{component}`" not in branch[0]:
+                raise ValueError(f"Fehlender Ladeweg für {kind} FINAL: {component}")
     if repository is not None:
         check_target(repository, "scripts/check_final.py", package / "SKILL.md")
 

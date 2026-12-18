@@ -9,6 +9,7 @@ qa-agent: qa-prompts qa-journal qa-markdown qa-final qa-navigation qa-hugo
 
 qa-prompts:
 	@python3 scripts/check_paket.py
+	@python3 scripts/test_paket.py
 	@test -f $(SKILL_DIR)/publikation/check.md
 	@test -f $(SKILL_DIR)/publikation/literatur.md
 	@echo "Prompt files OK."
