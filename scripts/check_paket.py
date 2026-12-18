@@ -44,6 +44,29 @@ def check_target(root, name, document, directory_allowed=False):
         raise ValueError(f"{document}: fehlendes oder ungültiges Ziel {name}")
 
 
+def check_sources(package):
+    references = package / "references"
+    dqm = (references / "didaktisches_qualitaetsmodell.md").read_text(encoding="utf-8")
+    index = (references / "blog_literaturbasis.md").read_text(encoding="utf-8")
+    entries = dqm.partition("\n## Literatur\n")[2].strip().split("\n\n")
+    keys = []
+    for entry in entries:
+        match = re.match(r"(.+?) \((\d{4})\)\. \S", entry)
+        if not match:
+            raise ValueError(f"Unvollständiger DQM-Beleg: {entry[:60]}")
+        authors, year = match.groups()
+        # Körperschaften, Einzelautor, Zweierteam oder Kurzform mit et al.
+        first = authors.split(",")[0].rstrip(".")
+        if authors.count(",") > 3:
+            first += " et al."
+        elif " & " in authors:
+            first += " & " + authors.split(" & ")[1].split(",")[0]
+        keys.append(f"{first} ({year})")
+    curated = re.findall(r"^### (.+)$", index.partition("\n## 5.")[0], re.MULTILINE)
+    if not curated or len(set(keys)) != len(keys) or sorted(keys) != sorted(curated):
+        raise ValueError(f"Quellenkennungen doppelt oder abweichend: {set(keys) ^ set(curated)}")
+
+
 def check_package(package, repository=None):
     entry = (package / "SKILL.md").read_text(encoding="utf-8")
     check_frontmatter(entry, package.name)
@@ -57,6 +80,8 @@ def check_package(package, repository=None):
 
     for filename in ["README.md", "LICENSE.md", *sorted(expected)]:
         check_target(package, filename, package / "SKILL.md")
+
+    check_sources(package)
 
     for document in package.rglob("*.md"):
         contents = document.read_text(encoding="utf-8")

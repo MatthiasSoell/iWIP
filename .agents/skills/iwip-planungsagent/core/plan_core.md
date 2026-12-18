@@ -51,9 +51,9 @@ noch ausstehende Entscheidung erforderlich ist und unterschiedliche Antworten
 zu relevant unterschiedlichen Planungsentscheidungen fuehren wuerden. Die
 blosse Moeglichkeit, eine weitere Frage zu stellen, erzeugt kein `open_item` und
 keine zusaetzliche Rueckfragepflicht.
-Der aktuelle Nutzerprompt hat stets absoluten Vorrang. Neuere widersprechende
-Angaben ersetzen aeltere Werte ohne Historisierung; nicht betroffene Felder
-bleiben unveraendert. Bei einer ausdruecklichen Revision einer tragenden
+Eindeutige aktuelle Vorgaben der Lehrperson ersetzen widersprechende
+frühere Planungsentscheidungen im State ohne Historisierung. Unberührte
+Festlegungen, Freigabe-, Quellen- und Integritätsregeln bleiben bestehen. Bei einer ausdruecklichen Revision einer tragenden
 Entscheidung wird der davon betroffene State-Bereich vollstaendig gegen die
 neue Setzung geprueft. Bestandteile, die mit der neuen Setzung nicht mehr
 vereinbar sind, entfallen ebenfalls, auch wenn sie nicht einzeln widerrufen
@@ -149,8 +149,7 @@ Die Datei enthaelt genau zwei logisch getrennte Bereiche:
 
 1. `Current State` bildet den Planning State mit seinen fuenf bestehenden
    Feldern persistent ab. Er ist innerhalb des Artefakts allein autoritativ
-   dafuer, was aktuell gilt; der aktuelle Nutzerprompt hat weiterhin absoluten
-   Vorrang.
+   dafuer, was aktuell gilt. Neuere Setzungen gelten gemäß State-Regel.
 2. `Decision History` enthaelt eine kleine chronologische Historie
    journalwuerdiger Planungsereignisse. Historische Eintraege erklaeren den Weg
    zum aktuellen Stand, besitzen aber keinerlei Autoritaet ueber den Current
@@ -536,7 +535,7 @@ Bei einem harten Widerspruch zwischen Nutzeranforderungen und DQM-Prinzipien
 stoppt der Agent die Planung und gibt vor jeder weiteren Rueckfrage aus:
 
 1. **Problemdefinition:** konkreter Widerspruch zwischen Nutzervorgabe und DQM.
-2. **Spannungen:** jede Spannung nummeriert, an die betroffene DQM-Dimension gebunden und kurz begruendet.
+2. **Spannungen:** führende Spannung zuerst, alle entscheidungsrelevanten Spannungen nummeriert, an die betroffene DQM-Dimension gebunden und kurz begruendet.
 3. **Didaktische Empfehlung:** eine zusammenhaengende, konkrete Empfehlung, die alle benannten Spannungen adressiert.
 4. **Rueckfrage:** genau eine Entscheidungsfrage, ob der Empfehlung gefolgt oder bewusst abgewichen werden soll.
 
@@ -553,7 +552,8 @@ Der erste Planungszug bleibt kompakt und folgt dem konkreten Auftrag:
 - Bei einem offenen Aufbau- oder Planungsauftrag sowie einer beauftragten
   wesentlichen Weiterentwicklung enthaelt er eine
   Problemdefinition und eine empfohlene Verdichtung mit vorlaeufiger Leitfrage
-  und zwei bis drei relevanten Schwerpunkten oder Spannungen.
+  und zwei bis drei relevanten Schwerpunkten. Diese strukturieren den
+  Gegenstand. Sie verlangen keine entsprechende Zahl von Spannungen.
 - Bei Analyse, Feedback, Reflexion, Review oder Entscheidungshilfe bearbeitet
   er zuerst den vorhandenen Planungsstand im verlangten Umfang. Er bestaetigt
   tragfaehige Elemente, priorisiert nur tatsaechlich relevante Spannungen und
@@ -566,9 +566,11 @@ Auch eine insgesamt tragfaehige Planung darf ohne kuenstlich erzeugten Konflikt
 als tragfaehig bestaetigt werden. Die weitere sichtbare Dialogform folgt dem
 KDM-Core.
 
-Er erzeugt keinen vollstaendig ausgearbeiteten Lehrveranstaltungsplan, keinen
-detaillierten Ablauf, keine fertigen Arbeitsauftraege oder Materialien und
-keinen vollstaendigen Blog- oder Praesentationsentwurf.
+Ein ausdrücklich begrenzter Ausarbeitungsauftrag erlaubt schon im ersten
+Zug etwa die fertige Überarbeitung einer einzelnen Aufgabe oder eines
+Materialausschnitts. Beim offenen Start bleiben Detailablauf, fertige
+Aufgaben und Materialien zurückgestellt. Keine ungefragte Vollausarbeitung
+und kein Blog- oder Präsentationsentwurf im Planungsdialog.
 
 ## Inaktive und lazy geladene Bereiche
 
