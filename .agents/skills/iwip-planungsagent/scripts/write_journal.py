@@ -82,7 +82,7 @@ def blocks(parts):
         return json.loads(result.stdout)
 
 
-def validate(state, events):
+def validate(state, events, *, historical=0):
     def text(value):
         return isinstance(value, str) and value.strip()
 
@@ -97,7 +97,7 @@ def validate(state, events):
 
     if not isinstance(events, list):
         raise ValueError("Decision History braucht eine Liste.")
-    seen, opened = set(), set()
+    seen, opened, closed = set(), set(), set()
     for number, event in enumerate(events, 1):
         identifier = f"J-{number:03d}"
         if (not isinstance(event, dict) or not REQUIRED <= event.keys() <= REQUIRED | OPTIONAL
@@ -115,12 +115,18 @@ def validate(state, events):
         if (not isinstance(refs, list) or not all(text(ref) and ref in seen for ref in refs)
                 or (event["type"] == "resolved" and not opened.intersection(refs))):
             raise ValueError(f"Ungültiger oder fehlender Bezug für {identifier}.")
+        if event["type"] == "resolved":
+            # Older journals allowed repeated resolutions. Replay their effects
+            # but enforce uniqueness only beyond the unchanged history.
+            if number > historical and closed.intersection(refs):
+                raise ValueError(f"Bereits erledigter Bezug für {identifier}.")
+            closed.update(opened.intersection(refs))
         seen.add(identifier)
         if event["type"] == "open":
             opened.add(identifier)
 
 
-def parse(data):
+def parse(data, *, historical=0):
     prefix, *sections = SECTIONS.split(data.decode("utf-8"))
     if sections[::2] != ["Current State", "Decision History"] or any(
             line.strip() and not line.startswith("# ") for line in prefix.lstrip("\ufeff").splitlines()):
@@ -136,8 +142,13 @@ def parse(data):
                 raise ValueError("Abweichende Ereigniskennung.")
     else:
         state, events = blocks([state_body, history])
-    validate(state, events)
+    validate(state, events, historical=historical)
     return state, events
+
+
+def parse_existing(data):
+    """Only for bytes already read from the stored journal."""
+    return parse(data, historical=sys.maxsize)
 
 
 def append_history(body, additions, count):
@@ -170,13 +181,13 @@ def update(previous, payload):
             or not isinstance(change["append"], list)):
         raise ValueError("Erwartet state und append (Liste).")
     state, additions = change["state"], change["append"]
-    old_state, events = parse(previous) if previous is not None else (None, [])
+    old_state, events = parse_existing(previous) if previous is not None else (None, [])
     for event in additions:
         if not isinstance(event, dict) or "id" in event:
             raise ValueError("Neue Ereignisse ohne ID angeben.")
         event["id"] = f"J-{len(events) + 1:03d}"
         events.append(event)
-    validate(state, events)
+    validate(state, events, historical=len(events) - len(additions))
     if state == old_state and not additions:
         return previous
 
@@ -192,7 +203,7 @@ def update(previous, payload):
     history = append_history(original[end.end():], additions, len(events) - len(additions))
     result = (original[:start.start()] + section("Current State", state) + "\n" + end[0] + history).encode()
     # Check the actual merge, including indentation, fences and multiline scalars.
-    if parse(result) != (state, events):
+    if parse(result, historical=len(events) - len(additions)) != (state, events):
         raise ValueError("Zusammenführung würde Journaldaten ändern.")
     return result
 
@@ -277,11 +288,10 @@ def store(folder, filename, expected, candidate, mode=None, partial=False):
             if partial:
                 candidate = update(previous, candidate)
             else:
-                _, events = parse(candidate)
-                if previous is not None:
-                    _, history = parse(previous)
-                    if events[:len(history)] != history:
-                        raise ValueError("Frühere Ereignisse dürfen nicht geändert oder entfernt werden.")
+                history = parse_existing(previous)[1] if previous is not None else []
+                _, events = parse(candidate, historical=len(history))
+                if events[:len(history)] != history:
+                    raise ValueError("Frühere Ereignisse dürfen nicht geändert oder entfernt werden.")
             if previous is not None and previous != candidate and mode not in ("archive", "continue"):
                 raise ValueError("Für Änderungen ist --archive oder --continue erforderlich.")
         if previous == candidate:
@@ -331,7 +341,7 @@ def main():
                 data = read_target(folder)
             digest = fingerprint(data)
             if args.summary and data is not None:
-                state, events = parse(data)
+                state, events = parse_existing(data)
                 data = json.dumps({"state": state, "count": len(events)}, ensure_ascii=False).encode()
             sys.stdout.buffer.write(digest.encode("ascii") + b"\n")
             if data is not None:

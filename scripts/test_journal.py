@@ -131,6 +131,37 @@ class JournalTest(unittest.TestCase):
             self.assertEqual([e["id"] for e in events], ["J-001", "J-002"])
             self.assertEqual((self.history / "session_001.md").read_bytes(), before)
 
+    def test_resolution_history(self):
+        state = journal.parse(A6)[0]
+        opened = dict(type="open", content="Frage", date="2026-12-18")
+        done = dict(opened, type="resolved", refers_to="J-001")
+        revision = dict(opened, type="revision", refers_to=["J-001", "J-002"])
+        events = [opened, opened, revision, done]
+
+        def document(items):
+            history = [dict(item, id=f"J-{i:03d}") for i, item in enumerate(items, 1)]
+            return f"## Current State\n\n{json.dumps(state)}\n\n## Decision History\n\n{json.dumps(history)}\n".encode()
+
+        self.assertEqual(self.write("missing", document(events)).returncode, 0)
+        for original in (events, events + [done]):
+            self.live.write_bytes(document(original))
+            digest, before = self.read()
+            for refs in ("J-001", ["J-001", "J-002"], "J-003", "J-099"):
+                bad = [dict(done, refers_to=refs)]
+                with self.subTest(refs=refs, count=len(original)):
+                    self.assertEqual(self.write(digest, document(original + bad), "--archive").returncode, 1)
+                    self.assertEqual(self.update(digest, state, bad, "--archive").returncode, 1)
+                    self.assertEqual(self.live.read_bytes(), before)
+                    self.assertFalse(self.history.exists())
+            more = [revision, opened, dict(done, refers_to=["J-002", "J-003", f"J-{len(original)+2:03d}"])]
+            self.assertEqual(self.write(digest, document(original + more), "--continue").returncode, 0)
+            self.assertEqual(self.update(self.read()[0], state, [dict(done, refers_to="J-002")],
+                                         "--continue").returncode, 1)
+            self.live.write_bytes(before)
+            self.assertEqual(self.update(digest, state, more, "--continue").returncode, 0)
+        with self.assertRaises(ValueError):
+            journal.validate(*journal.parse_existing(document(events + [done])))
+
     def test_heading_layout_and_unfenced_yaml(self):
         old = (b"# Journal\n" + A6.split(b"```yaml")[0] + A6.split(b"```yaml")[1].split(b"```")[0]
                + b"# Decision History\n### J-001\ndate: 2026-12-18\ntype: decision\ncontent: Test\n")
