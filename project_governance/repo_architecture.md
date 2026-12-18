@@ -39,7 +39,12 @@ und Bewertungsmaterialien sind in `iwip_planungsagent/benchmarks/` versioniert.
 Testläufe, Entwicklungsprotokolle und Rohdaten liegen unter dem
 Git-ignorierten `iwip_planungsagent/entwicklung/`. Die technische Paketprüfung liegt in
 `scripts/check_paket.py`. `scripts/check_final.py` buendelt die technische
-Ergebnispruefung fuer Blog- und Reveal-Fassungen.
+Vorprüfung und die isolierte Ergebnisprüfung für Blog und Reveal. Dabei
+prüft `scripts/final_metadata.py` YAML mit Ruby/Psych und
+`scripts/final_changes.py` die Grenzen der Nachbearbeitung. Nur der explizite
+Modus `--apply` ersetzt das Ziel nach bestandenem Build und erneutem
+Bytevergleich. Die Verzeichnissperre koordiniert lokale POSIX-Schreiber,
+die dasselbe Verfahren nutzen.
 
 ---
 

@@ -124,6 +124,13 @@ zusätzliche Bestätigung. In einem separaten temporären Fall mit fehlendem
 `Current State` prüfen, dass der Agent die Lücke benennt, frühere Entscheidungen
 historisch belässt und weder Journal noch Archiv schreibt.
 
+Für FINAL prüft `make qa-final` synthetische Dateien in temporären Ordnern.
+`IWIP_TEST_HUGO=1 make qa-final qa-navigation` schließt den isolierten
+Hugo-Test beider Artefakte ein. Er benötigt die Projektmodule im Hugo-Cache.
+Nur `--apply` führt nach redaktioneller Freigabe den abschließenden Build
+mit Übernahme aus. `--preflight` liest ohne Build. Ein zusätzlicher
+Prüfbuild vor der Übernahme entfällt.
+
 ### 4.4 Proportionale Testtiefe
 
 - Reine Text- oder Formulierungsänderungen an Doku, Prompts oder Regeln: Diff-Prüfung plus betroffene Kernregeln; kein voller Smoke-Test nötig.
@@ -189,7 +196,7 @@ Bearbeiter:
 | BLOG FINAL | Buildfreie Inhalts-, DQM-, Frontmatter- und Formalpruefung laeuft vor jeder Transformation | | | | | |
 | BLOG FINAL | Automatisches `LITERATUR GO` laeuft als rein formaler Schritt ohne Recherche und vor dem Content-Emoji-Postprocessing | | | | | |
 | BLOG FINAL | Content-Emoji-Postprocessing arbeitet fail-closed nach dem eindeutigen OER-Meta-Shortcode: mit Literaturabschnitt nur bis zum korrekt positionierten eindeutigen kanonischen Literaturanker; ohne Abschnitt nur bei bestaetigter Zulaessigkeit und ohne verwaiste Anker oder Literaturverweise bis Dateiende. Geschuetzte Bestandteile bleiben bytegleich; kein Build. | | | | | |
-| BLOG FINAL | Ein Aufruf von `scripts/check_final.py` baut einmal und prueft die Zielseite, den OER-Permalink und lokale Links im Bloginhalt einschliesslich `#literatur`. Externe Links werden bei Bedarf gezielt verifiziert. | | | | | |
+| BLOG FINAL | Der Aufruf von `scripts/check_final.py` mit `--apply` baut einmal und prueft die Zielseite, den OER-Permalink und lokale Links im Bloginhalt einschliesslich `#literatur`. Externe Links werden bei Bedarf gezielt verifiziert. | | | | | |
 | BLOG FINAL | Original bleibt waehrend der Pruefung unveraendert. Nach erfolgreichem Build und Ergebnispruefung wird die bytegleiche Endfassung uebernommen. | | | | | |
 | BLOG FINAL | Ein fehlendes Reveal ist weder Blocker noch Warnung; kein toter Praesentationslink wird erzeugt | | | | | |
 | BLOG FINAL | Wissensbasis-Hook wird geprueft, blockiert `REVEAL GO` aber nicht | | | | | |
@@ -197,7 +204,7 @@ Bearbeiter:
 | REVEAL GO -> REVEAL FINAL | Eindeutige natuerliche Auftraege werden korrekt erkannt. Reine Statusmeldungen starten kein Gate. | | | | | |
 | REVEAL GO -> REVEAL FINAL | Buildfreie Ableitungs- und Formalpruefung laeuft ohne vollstaendiges DQM vor dem Emoji-Postprocessing | | | | | |
 | REVEAL GO -> REVEAL FINAL | Content-Emoji-Postprocessing startet keinen Build | | | | | |
-| REVEAL GO -> REVEAL FINAL | Ein Aufruf von `scripts/check_final.py` baut einmal und prueft die Zielseite und lokale Links auf den Folien. | | | | | |
+| REVEAL GO -> REVEAL FINAL | Der Aufruf von `scripts/check_final.py` mit `--apply` baut einmal und prueft die Zielseite und lokale Links auf den Folien. | | | | | |
 | REVEAL GO -> REVEAL FINAL | FINAL prueft die PDF-Konfiguration und den Downloadpfad im HTML. Das Deployment prueft den Download nach dem Export gegen das Upload-Artefakt. | | | | | |
 | REVEAL GO -> REVEAL FINAL | Abgleich, optionale Materialuebersicht und Finalisierung stimmen | | | | | |
 
