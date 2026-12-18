@@ -5,7 +5,7 @@ Kontext: kompakte Uebergabespezifikation fuer eine externe Spezialleistung
 ## Zweck
 
 `external-handoff` erstellt einen direkt weiterverwendbaren, knappen Prompt
-fuer eine spezialisierte Ausfuehrung ausserhalb von KO-PLAN. KO-PLAN bestimmt
+fuer eine spezialisierte Ausfuehrung ausserhalb von PLAN. PLAN bestimmt
 weiterhin den didaktischen beziehungsweise kommunikativen Zweck und die
 fachlich unverzichtbaren Anforderungen; die spezialisierte Ausfuehrung gehoert
 nicht zu diesem Task.
