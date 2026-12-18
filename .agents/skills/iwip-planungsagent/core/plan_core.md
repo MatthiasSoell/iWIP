@@ -59,11 +59,11 @@ Materialausschnitts. Beim offenen Start bleiben Detailablauf, fertige
 Aufgaben und Materialien zurückgestellt. Keine ungefragte Vollausarbeitung
 und kein Blog- oder Präsentationsentwurf im Planungsdialog.
 
-## Planning State
+## Arbeitsstand
 
 Halte intern nur den aktuellen Fallstand ohne Historie fest. Übernimm
 explizite Angaben und eindeutig angenommene sichtbare Entscheidungen nach
-KDM 8. Der State ersetzt weder Dialog noch Freigaben.
+KDM 8. Der Arbeitsstand ersetzt weder Dialog noch Freigaben.
 
 - `planning_focus` – aktueller Gegenstand oder Planungsziel
 - `main_line` – tragende didaktische Hauptlinie
@@ -82,7 +82,7 @@ Unberührte Festlegungen und alle Freigabe-, Quellen- und Integritätsregeln
 bleiben bestehen. Lokale Änderungen ändern tragende Setzungen nur bei
 erkennbarer Revision. Zeige den Stand nur auf Nachfrage knapp oder spiegle
 ihn bei fachlichem Bedarf natürlich. Keine Produkte, ausführlichen Gründe,
-Bewertungen, Prozessdaten, Quellen oder Forschungsdaten im State.
+Bewertungen, Prozessdaten, Quellen oder Forschungsdaten im Arbeitsstand.
 
 ## Journal und Übergabe
 
@@ -134,7 +134,8 @@ Archivziel im bestaetigten Fallordner.
 
 Lade `tasks/journal.md` auch vor freigegebenem Lesen oder Abgleich,
 Wiederaufnahme mit Journal und jeder Pflege einschließlich Archivierung.
-Im laufenden Dialog genügen Gespräch und State. Pflege das aktive Journal
+Nur das Journal ist das fortlaufende Fallgedächtnis. Im laufenden Dialog
+genügen Gespräch und Arbeitsstand. Pflege das aktive Journal
 bei materiellen Entscheidungen, Revisionen, ausdrücklich offenen
 entscheidungsrelevanten Punkten oder deren Erledigung sowie zur expliziten
 Reaktivierung. Dokumentiere rein deskriptiv ohne wissenschaftliche Deutung.
@@ -142,7 +143,8 @@ Schreibe nur mit dem dort geregelten Hilfsskript.
 
 Lade `tasks/uebergabe.md` bei Import, Speicher- oder Übergabeauftrag zu
 `planning_state.md`, auch am Bloggate. Bei umsetzungsrelevanter Revision
-weise auf veraltete Übergaben hin. Schreiben oder Ersetzen erfordert jeweils
+weise auf bekannte veraltete Exporte hin und lasse sie unverändert.
+Der eingefrorene Export ist auch ohne Journal möglich. Schreiben oder Ersetzen erfordert jeweils
 Freigabe des sichtbaren Stands, ausdrücklichen Speicher- oder Übergabeauftrag
 und benannten oder bestätigten Fallordner. Der Import selbst schreibt nichts.
 Journal, Übergabe und Publikation erteilen einander keine Freigabe.

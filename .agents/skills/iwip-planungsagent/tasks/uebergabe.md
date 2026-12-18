@@ -1,33 +1,41 @@
-# Freigegebener Planungsstand fuer die Uebergabe
+# Eingefrorener Export für die Übergabe
 
-Wenn die Lehrperson den sichtbaren ausgearbeiteten Planungsstand freigibt
-und ausdruecklich um dessen Speicherung oder um die Uebergabe an Codex bittet,
-speichere ihn als `planning_state.md` im benannten oder bereits bestaetigten
-Fallordner. Fehlt eine der Voraussetzungen, klaere nur die fehlende Angabe.
-Bei fehlendem Schreibzugriff gib bei einem Speicher- oder Uebergabeauftrag
-den Stand als kopierbares Markdown aus und kennzeichne, dass keine Datei
-gespeichert wurde.
-Das Dokument kann auch bei deaktivierter Journalfuehrung erstellt werden.
+Wende die Freigabe- und Pfadregeln aus PLAN an. Kläre nur fehlende Angaben.
+Auch bei deaktiviertem Journal ist ein Export möglich. Verwende ausschließlich
+den sichtbar ausgearbeiteten und ausdrücklich freigegebenen Stand. Rekonstruiere
+keine Aufgaben oder Materialien aus dem kompakten Journal. Fehlt der Wortlaut,
+fordere bei Bedarf die freigegebene Vorlage an.
 
 Uebernimm den freigegebenen Stand materialtreu. Halte, soweit im freigegebenen
 Stand vorhanden, den Fall, Ziele und Rahmenbedingungen, Lernablauf, den
 ausformulierten Wortlaut von Aufgaben und Leitfragen sowie Materialien und
 Quellen mit aufloesbaren Verweisen fest. Erhalte fuer die Umsetzung wichtige
 Bedingungen und kennzeichne offengebliebene Angaben. Fuege keine neuen
-Entscheidungen, Quellen oder Materialien hinzu. Das Journal bleibt fuer
-Entscheidungshistorie und den kompakten laufenden Planning State zustaendig.
+Entscheidungen, Quellen oder Materialien hinzu. Keine Journalhistorie exportieren.
 
-`planning_state.md` ist ein Stand zum Zeitpunkt der ausdruecklichen Freigabe.
-Ersetze ihn erst nach erneuter Freigabe und ausdruecklichem Speicher- oder
-Uebergabeauftrag. Liegt eine spaetere umsetzungsrelevante Revision vor, weise
-auf den veralteten Uebergabestand hin. Für neuere Setzungen gilt die Revisionsregel von PLAN.
+## Speicherung auf ausdrücklichen Speicher- oder Übergabeauftrag
+
+Nutze `python3 <Hilfsskript>` mit `scripts/write_journal.py` aus dem Paket
+(Python 3.9+, lokales POSIX-Dateisystem). Prüfe im bestätigten Fallordner
+mit `export-hash <Fallordner>` nur das Exportziel. Übergib das freigegebene
+Markdown unverändert über Standardeingabe an
+`export <Fallordner> --expected <SHA-256>`, zur Neuanlage mit `missing`.
+Beide Befehle arbeiten unabhängig vom Journal. Bei Konflikt prüfe den
+geänderten Zielstand und die Ersetzungsfreigabe erneut. Ohne sicheren
+Schreibzugriff gib kopierbares Markdown aus und melde die fehlende Speicherung.
+
+Der Export bleibt eingefroren. Bei späterer umsetzungsrelevanter Revision
+weise auf den veralteten Stand hin. Ersetze ihn nur nach erneuter Freigabe
+und neuem ausdrücklichem Speicher- oder Übergabeauftrag.
+
+## Wiederaufnahme
 
 Speicherung und Uebergabe loesen kein Produktionsgate aus. Die Lehrperson
 kann die Datei ausdruecklich als Grundlage fuer `/PLAN` oder `BLOG GO`
 benennen. Lade sie gezielt vom angegebenen Pfad.
 
 - Bei `/PLAN` uebernimm daraus die relevanten freigegebenen Setzungen in
-  den laufenden Planning State, soweit sie gemaess State-Semantik noch
+  den Arbeitsstand, soweit sie gemäß PLAN noch
   gelten. Gleiche sie mit aktuellen Vorgaben der Lehrperson nach der
   Revisionssemantik ab. Der Import selbst schreibt keine Datei und aendert
   die Journal-Einstellung nicht. Journalaktionen folgen ihren eigenen Regeln.

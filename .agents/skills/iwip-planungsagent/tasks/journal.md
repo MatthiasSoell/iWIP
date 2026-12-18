@@ -37,23 +37,25 @@ belegten Ereignisse. Danach sind keine weiteren Ordnerbestaetigungen noetig.
 
 Die Datei enthaelt genau zwei logisch getrennte Bereiche:
 
-1. `Current State` bildet den Planning State mit seinen fuenf bestehenden
+1. `Current State` bildet den Arbeitsstand mit seinen fünf
    Feldern persistent ab. Er ist innerhalb des Artefakts allein autoritativ
-   dafuer, was aktuell gilt. Neuere Setzungen gelten gemäß State-Regel.
+   dafuer, was aktuell gilt. Neuere Setzungen gelten gemäß PLAN.
 2. `Decision History` enthaelt eine kleine chronologische Historie
    journalwuerdiger Planungsereignisse. Historische Eintraege erklaeren den Weg
    zum aktuellen Stand, besitzen aber keinerlei Autoritaet ueber den Current
    State.
 
 Jeder History-Eintrag verwendet eine innerhalb der Datei fortlaufende stabile
-ID `J-001`, `J-002` und so weiter, ein ISO-Datum, einen der Ereignistypen
+`id` wie `J-001`, `J-002` und so weiter, `date` (JJJJ-MM-TT), `type` aus
 `decision`, `revision`, `open` oder `resolved` sowie `content`. Uebernimm in
 `rationale` nur Gruende, die die Lehrperson im Dialog ausdruecklich genannt
 oder sich ausdruecklich zu eigen gemacht hat, bei `decision` und `revision`
 soweit belegt, sonst nur bei Erklaerungsbedarf. Ohne belegten Grund entfaellt
 das Feld.
 `refers_to` ist bei `resolved` und bei `revision` mit einem passenden frueheren
-Journaleintrag verpflichtend und ansonsten optional. `rejected_alternative` ist
+Journaleintrag verpflichtend und ansonsten optional. Verwende eine frühere ID oder eine Liste früherer
+IDs, bei `resolved` mit Bezug auf ein früheres `open`.
+`rejected_alternative` ist
 nur optional zulaessig, wenn eine ernsthafte bewusst verworfene Alternative
 fuer den Entscheidungsverlauf relevant ist. Eine Ablehnung allein erzeugt
 keinen Eintrag und aendert den Current State nur, wenn sie eine bereits
@@ -73,7 +75,7 @@ Weitere Felder werden nicht gefuehrt.
 Ein History-Eintrag entsteht nur bei einem materiellen Planungsereignis, dessen
 Fehlen einen spaeteren Wiedereinstieg relevant erschweren wuerde: einer
 eindeutig angenommenen tragenden Entscheidung, einer substantiellen Revision,
-einem im Dialog ausdruecklich offenen und nach der State-Semantik
+einem im Dialog ausdruecklich offenen und nach PLAN
 entscheidungsrelevanten Punkt oder der Erledigung eines dokumentierten offenen
 Punkts. KDM bestimmt weiterhin, wann eine Entscheidung im Dialog als angenommen
 gilt. Sprachliche, formatierende, lokale redaktionelle oder triviale
@@ -97,7 +99,7 @@ Punkt durch eine Entscheidung oder Revision erledigt, kann deren Eintrag den
 wird ein knapper `resolved`-Eintrag angefuegt.
 
 In einer laufenden Session arbeitet der Agent primaer mit Gespraechskontext und
-Planning State und liest das Journal nicht vor jedem Turn vollstaendig neu. Er
+Arbeitsstand und liest das Journal nicht vor jedem Turn vollstaendig neu. Er
 aktualisiert es nur bei journalwuerdigen Ereignissen und prueft vor dem
 Schreibzugriff den fuer eine sichere Aktualisierung notwendigen aktuellen
 Dateiinhalt. Beim Wiedereinstieg in einen benannten persistenten Fall lies
@@ -137,28 +139,33 @@ nicht zurueck. Es gibt keine plattformuebergreifend verlaessliche Chat-ID.
 Geht der laufende Kontext verloren, kann daher ein zusaetzlicher Snapshot
 entstehen. Eine Neuanlage und reine Lesezuege brauchen keinen Snapshot.
 
-Fuehre saemtliche Aenderungen an `planning_journal.md` ausschliesslich ueber
-`scripts/write_journal.py` aus dem Skill-Paket aus (Python 3.9+ auf einem
-lokalen POSIX-Dateisystem). Das gilt fuer Neuanlage, Aktualisierung und
-Revision. Direkte Dateiaenderungen sind auch bei Fehlern unzulaessig. Lies den
-Ausgangsstand mit `python3 <Hilfsskript> read <Fallordner>`. Die erste
-Ausgabezeile ist der SHA-256 der darauffolgenden Journalbytes oder `missing`.
-Pruefe bei einem vorhandenen Journal beide Bereiche auf Vollstaendigkeit und
-Konsistenz. Bereite den gesamten Folgestand einschliesslich unveraenderter
-History-Eintraege anhand genau dieses Ausgangsstands vor und uebergib ihn
-ueber Standardeingabe. Verwende den passenden Aufruf:
+Nutze ausschließlich `python3 <Hilfsskript>` mit `scripts/write_journal.py`
+aus dem Paket (Python 3.9+, lokales POSIX-Dateisystem). Für bestehende
+YAML-Blöcke außerhalb der JSON-Schreibweise braucht die Prüfung Ruby mit
+Psych. Ohne Voraussetzungen nur gezielt lesen und im Dialog weiterplanen.
+Keine direkten Änderungen, auch bei Fehlern.
 
-- Neuanlage: `python3 <Hilfsskript> write <Fallordner> --expected missing`
-- Bis zur ersten erfolgreichen Aenderung eines beim Wiedereinstieg vorhandenen Journals:
-  `python3 <Hilfsskript> write <Fallordner> --expected <SHA-256> --archive`
-- Weitere Aenderungen in derselben Sitzung, auch nach Neuanlage in dieser Sitzung:
-  `python3 <Hilfsskript> write <Fallordner> --expected <SHA-256> --continue`
+1. `read <Fallordner>` liefert SHA-256 und ab der zweiten Zeile die
+   Journalbytes oder nur `missing`. Prüfe beide Bereiche beim Wiedereinstieg
+   vollständig. Bei bekanntem Verlauf genügt vor weiterer Pflege
+   `read <Fallordner> --summary` mit Prüfsumme, Arbeitsstand und Ereigniszahl.
+   Bei unerwarteter Abweichung, fehlendem Kontext oder unklarem Bezug
+   vollständig lesen und neu abgleichen.
+2. Übergib per Standardeingabe ein JSON-Objekt mit genau `state` und `append`.
+   `state` ersetzt alle fünf Felder aus PLAN. `commitments` und `constraints`
+   sind Textlisten, die übrigen Werte Text oder `null`. `append` enthält nur
+   neue Ereignisse als Liste **ohne** ID, bei reinem Abgleich `[]`.
+   Das Skript vergibt fortlaufende IDs. Textfelder müssen nichtleer sein.
+3. Verwende `update <Fallordner> --expected missing` zur Anlage,
+   sonst `update <Fallordner> --expected <SHA-256>` mit genau einem Modus.
+   `--archive` gilt bis zur ersten erfolgreichen Änderung nach Wiedereinstieg,
+   `--continue` für weitere Änderungen und nach Neuanlage im selben Dialog.
 
-Fuer Aenderungen an einem bestehenden Journal ist genau einer der beiden
-Modi erforderlich. Fuer bytegleiche Staende ist kein Schreibaufruf
-erforderlich. Ohne Hilfsskript oder dessen Voraussetzungen
-ist der gezielte Lesezugriff weiterhin moeglich. Fuehre die Planung in
-diesem Fall im Dialog fort.
+Die Datei enthält unter `## Current State` und `## Decision History` je einen
+YAML-Block. Für bestehende Sonderlayouts bleibt `write` mit denselben
+Optionen und dem vollständigen Markdown samt IDs möglich. Es prüft alle
+bisherigen Ereignisse auf unveränderte Felder, Werte und Reihenfolge.
+Bei identischem Stand entfällt der Schreibauftrag.
 
 Das Hilfsskript sichert unter Sperre die bisherigen Bytes exklusiv in
 `journal_history/` als `session_001.md`, `session_002.md` usw., bevor es das
@@ -168,11 +175,11 @@ automatisch in den Current State ein noch wird daraus Historie zusammengefuehrt.
 
 Nur die erfolgreiche Aenderung schliesst die Archivierung fuer diesen
 Dialog ab. Bei Fehler oder Abbruch melde keine erfolgreiche Speicherung.
-Lies vor einem Wiederholungsversuch den tatsaechlichen Stand. Ist der
-beabsichtigte Folgestand bereits vorhanden, wiederhole denselben
-Schreibaufruf zur technischen Bestaetigung, ohne das Ereignis erneut
-anzufuegen. Ein erfolgreiches `unchanged` bestaetigt dann den Folgestand
-und schliesst die Archivierung fuer diesen Dialog ab.
+Lies vor einem Wiederholungsversuch den tatsächlichen Stand vollständig.
+Ist der beabsichtigte Folgestand bereits vorhanden, bestätige ihn mit
+`update` auf der aktuellen Prüfsumme, identischem Arbeitsstand und leerem
+`append`. Hänge Ereignisse nie erneut an. Nur in diesem bestätigten
+Wiederholungsfall schließt auch `unchanged` die Archivierung ab.
 Bei abweichendem Stand schreibe erst wieder auf der nachweislich aktuellen
 und konsistenten Grundlage. Ohne sicheres Schreibverfahren bleibt die
 Planungsentscheidung im Dialog. Benenne einen nicht behebbaren Lesefehler
