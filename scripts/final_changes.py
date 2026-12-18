@@ -64,6 +64,34 @@ def blog_parts(body, without):
     return prefix, section, tail
 
 
+LINK = re.compile(r"(?<!!)\[([^\[\]\r\n]+)\]\((?:#|https?://|/)[^()\s]*(?:\)|(?=\r?$))", re.M)
+HEADING = re.compile(r"^#{2,6}[ \t]+(?:📚[ \t]*)?(?:Literatur(?:verzeichnis| und Quellen)?|Quellen)[ \t]*\r?$",
+                     re.M | re.I)
+OLD_ANCHOR = re.compile(r"""<(a|span)\s+(?:name|id)=["']literatur["']>\s*</\1>\s*""", re.I)
+
+
+def literature_content(rest, without):
+    """Compare prose with link labels intact and retain bibliographic words in order."""
+    if without:
+        return LINK.sub(r"\1", rest), "", []
+    anchor = OLD_ANCHOR.search(rest)
+    if anchor:
+        prose = rest[:anchor.start()]
+        heading = re.compile(r"#{2,6}[ \t]+[^\n]+").match(rest, anchor.end())
+    else:
+        heading = HEADING.search(rest)
+        prose = rest[:heading.start()] if heading else rest
+    require(heading, "missing literature heading")
+    title = "" if HEADING.fullmatch(heading[0]) else heading[0]
+    entries = rest[heading.end():]
+    # Badge labels and raw URLs may change representation during formatting.
+    entries = re.sub(r'<a\b[^>]*\bclass="lit-(?:doi|worldcat|ub)"[^>]*>(?:DOI|WorldCat|UB(?: Rostock)?)</a>',
+                     "", entries, flags=re.I)
+    entries = LINK.sub(r"\1", entries)
+    entries = re.sub(r"https?://\S+|</?(?:em|strong|i|b|li|ul|p|br)\s*/?>", "", entries)
+    return LINK.sub(r"\1", prose.rstrip()), title, re.findall(r"[^\W_]+", entries)
+
+
 def check_changes(kind, initial, prepared, final, without):
     old, header, body = initial
     new, end_header, end_body = final
@@ -71,12 +99,16 @@ def check_changes(kind, initial, prepared, final, without):
     if kind == "blog":
         _, middle_header, middle_body = prepared
         require(header == middle_header and expected == end_header, "protected blog header")
-        # Literature edits may repair links, never replace images or shortcodes.
-        protected = re.compile(r"{{[<%].*?[>%]}}|!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>", re.S)
-        require(protected.findall(body) == protected.findall(middle_body), "image or shortcode")
+        # Link-like examples in code must remain literal.
+        protected = re.compile(r"{{[<%].*?[>%]}}|!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>|"
+                               r"`+[^`]+`+|<(?:pre|code)\b[^>]*>.*?</(?:pre|code)>", re.S | re.I)
+        require(protected.findall(body) == protected.findall(middle_body), "image, shortcode or code")
         if without:
             blog_parts(body, True)
         prefix, before, tail = blog_parts(middle_body, without)
+        original = body.partition(META)[2]
+        require(literature_content(original, without) == literature_content(middle_body.partition(META)[2], without),
+                "unapproved literature or text change")
         other, after, suffix = blog_parts(end_body, without)
         require(body.count(META) == 1 and body.partition(META)[0] == prefix == other
                 and tail == suffix, "toggle or literature changed")

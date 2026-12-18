@@ -158,6 +158,53 @@ class FinalTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_tokens(source, source.replace("🎯", marked))
 
+    def literature_edit(self, draft, old, new):
+        args = prepare(self.repo, BLOG, draft)
+        for path in (args.before_emoji, args.candidate):
+            path.write_text(path.read_text().replace(old, new))
+        args.apply[2] = final.digest(args.candidate.read_bytes())
+        return args
+
+    def test_original_content(self):
+        for old, new in (("[Quelle]", "Fremder Absatz.\n\n[Quelle]"),
+                         ("[Quelle](#literatur)", ""), ("Quelle]", "Andere]"), ("\n\nBeispiel\n", "\n\nFremder Absatz.\n"),
+                         ("Literatur und Quellen", "Literatur und Fremdtext")):
+            args = self.literature_edit(ARTICLE, old, new)
+            with self.subTest(new=new), patch.object(final, "check_candidate") as build:
+                with self.assertRaises(ValueError):
+                    final.publish(self.repo, args)
+                build.assert_not_called()
+                self.assertEqual(self.dest.read_bytes(), ARTICLE.encode())
+
+    def test_literal_link_in_code(self):
+        draft = ARTICLE.replace("[Quelle](#literatur)", "`[Quelle](#literatur)`")
+        args = self.literature_edit(draft, "#literatur", "#anders")
+        with patch.object(final, "check_candidate") as build, self.assertRaises(ValueError):
+            final.publish(self.repo, args)
+        build.assert_not_called()
+        self.assertEqual(self.dest.read_text(), draft)
+
+    def test_omission_protects_text(self):
+        report = ARTICLE.split("🎯")[0].replace("is_oer: true", "is_oer: false") + "Bericht"
+        args = self.literature_edit(report, "Bericht", "Ersatz")
+        args.no_literature = True
+        with self.assertRaises(ValueError):
+            final.publish(self.repo, args)
+        self.assertEqual(self.dest.read_text(), report)
+
+    def test_formal_literature(self):
+        legacy = '<a name="literatur"></a>'
+        for old, new in (("Quelle", "[Quelle](#literatur)"),
+                         ("[Quelle](#literatur", "[Quelle](#literatur)"),
+                         ("[A; B](#literatur)", "[A](#literatur); [B](#literatur)"),
+                         ("[Quelle](https://example.org/a)", "[Quelle](https://example.org/b)")):
+            draft = ARTICLE.replace("[Quelle](#literatur)", old).replace(ANCHOR, legacy)
+            args = self.literature_edit(draft, old + "\n\n" + legacy + "\n\n## Literatur und Quellen\n\nBeispiel",
+                                        new + "\n\n" + ANCHOR + "\n\n## Literatur und Quellen\n\n*Beispiel*")
+            with self.subTest(old=old), patch.object(final, "check_candidate", return_value="url"):
+                final.publish(self.repo, args)
+                self.assertIn(new, self.dest.read_text())
+
     def test_integrity(self):
         with patch.object(final, "check_candidate") as build:
             self.args.apply[1] = "stale"
