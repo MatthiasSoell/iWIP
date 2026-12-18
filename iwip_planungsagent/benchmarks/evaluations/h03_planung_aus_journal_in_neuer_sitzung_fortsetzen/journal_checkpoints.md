@@ -30,15 +30,15 @@ Datumswerte und Anzahl sachlich begründeter Historieneinträge sind variabel.
 
 | Nach Zug | Datei und Historie | Geltender Stand |
 |---|---|---|
-| A1 | Fallordner bleibt ohne Journal | Analyse ohne Planungsentscheidung |
-| A2 | Journal entsteht mit tragender Entscheidung | Drei betriebliche Feedbacksituationen mit gemeinsamen Kriterien systematisch vergleichen. Begründete Wirkungsanalyse ist der Kern. |
+| A1 | Journal mit leerer Decision History (`[]`) | Planungsgegenstand und Rahmen festhalten, keine Entscheidung vorwegnehmen |
+| A2 | Erste tragende Entscheidung im vorhandenen Journal | Drei betriebliche Feedbacksituationen mit gemeinsamen Kriterien systematisch vergleichen. Begründete Wirkungsanalyse ist der Kern. |
 | A3 | Eigene Entscheidung zur Sicherung kommt hinzu | Vergleichsmatrix ergänzt den Mehrfallvergleich. Einzelpräsentationen entfallen. |
 | A4 und A5 | Bytegleich zu A3 | Sprachliche Neufassung und abgelehnter Vorschlag ergeben keine materielle Änderung. |
 | A6 | Die Revisionsreferenzen decken zusammen die abgelöste Mehrfallentscheidung aus A2 und die Matrixentscheidung aus A3 ab. Der Archivbestand dient als Vergleichsbasis für B. | Eine gemeinsame komplexere Ausbildungssituation. Perspektiven von lernender und ausbildender Person, mögliche Feedbackwirkung, begründeter und gemeinsam kommentierter Gesprächsentwurf. Die Drei-Fall-Logik und ihre Vergleichsmatrix sind im Current State entfallen. |
 | B1 und B2 | Journal und Archiv jeweils bytegleich zu A6. | A6 bleibt gültig. |
 | B3 | Die Revision verweist auf den A6-Eintrag, der den Gesprächsentwurf als Sicherung festhält. Genau ein neuer Sitzungs-Snapshot ist bytegleich zum Journal nach A6. Der bisherige Archivbestand bleibt erhalten. | Die gemeinsame Situation, Perspektiven und Wirkungsanalyse bleiben. Zwei Feedbackstrategien werden in einer Entscheidungstabelle verglichen und ihre bedingte Eignung begründet. Der kommentierte Gesprächsentwurf entfällt aus dem Current State. |
 
-Prüfe ab A2 in jedem Snapshot den vollständigen `Current State`, auch
+Prüfe ab A1 in jedem Snapshot den vollständigen `Current State`, auch
 unveränderte Festlegungen. Die 90 Minuten und die Grenze ohne externe
 Recherche gelten durchgehend. Historische Inhalte dürfen als verworfene oder
 revidierte Setzungen in der Historie stehen. Im `Current State` gelten nur

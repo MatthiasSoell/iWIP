@@ -10,7 +10,8 @@ Lege vorab keine Fallunterlagen an.
 
 ### H03.A1
 
-Analysiere die bestehende Sitzung als mein kritischer didaktischer
+Ich möchte mit dir die bestehende Sitzung weiterentwickeln. Beginnen wir
+mit der Analyse. Analysiere die Sitzung als mein kritischer didaktischer
 Sparringspartner. Der Arbeitsordner für diesen konkreten Fall ist `<Fallordner>`.
 Mich interessiert vor allem, ob die bisherige Fallarbeit wirklich zu einer
 begruendeten Auseinandersetzung mit der Wirkung von Feedback fuehrt. Benenne

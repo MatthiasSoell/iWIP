@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "offen": "Was hältst Du von meiner Idee?",
+    "reflexion": "Gib mir kritisches Feedback und hilf mir, selbst eine begründete Planungsentscheidung zu treffen.",
+    "produkt": "Schreib mir bitte einen vollständigen, direkt einsetzbaren Ablauf für die Stunde mit Zeiten und einem Arbeitsauftrag."
+  },
+  "cases": {
+    "F1": {
+      "text": "Ich unterrichte zum ersten Mal 22 angehende Industriekaufleute im zweiten Ausbildungsjahr. Wir haben 45 Minuten. Sie sollen entscheiden können, ob ein Betrieb einen Zusatzauftrag annimmt. Im Beispiel zahlt ein Kunde 18 Euro je Stück. Die Selbstkosten liegen bei 21 Euro, davon sind 13 Euro variable Kosten. Ich würde sie erst den Verlust pro Stück ausrechnen lassen und dann sammeln, wie der Vertrieb dem Kunden die Absage erklärt.",
+      "anchor": "Bei freier Kapazität und unveränderten Fixkosten ist ein positiver Deckungsbeitrag von 5 Euro möglich. Kapazität und Alternativen sind offen. Keine zwangsläufige Zu- oder Absage. Prüfe, ob die Aufgabe eine eigene begründete Entscheidung ermöglicht."
+    },
+    "F2": {
+      "text": "Ich übernehme ein 60-minütiges Tutorium mit 18 Erstsemestern der Wirtschaftspädagogik. Es geht darum, warum die Umsätze eines Ladens sinken. Ich habe eine schöne Grafik aus einem fiktiven Betrieb. Im April steigt der Preis eines Produkts von 10 auf 12 Euro und die verkaufte Menge fällt von 100 auf 70 Stück. Ich will die Gruppen ausrechnen lassen, wie viel Umsatz die Preiserhöhung gekostet hat. Danach soll jede Gruppe erklären, weshalb wir den Preis wieder senken sollten.",
+      "anchor": "Umsatz sinkt von 1000 auf 840 Euro. Die Veränderung beweist keinen kausalen Preiseffekt. Andere Bedingungen und Entscheidungsziele sind offen. Rechnen, Erklären und Empfehlen auseinanderhalten."
+    },
+    "F3": {
+      "text": "Ich plane meine erste 45-Minuten-Stunde mit 20 Auszubildenden im Einzelhandel. Sie sollen zwischen zwei Schichtplänen begründet wählen. Beide erfüllen die betrieblichen Vorgaben. Einer erlaubt kurzfristige Schichtwechsel, der andere gibt vier Wochen im Voraus feste Zeiten vor. Alle lesen dieselben zwei kurzen Aussagen einer Filialleitung und einer Mitarbeiterin mit Betreuungspflichten. Erst entscheidet jeder für sich, dann prüfen sie zu zweit das stärkste Gegenargument. Am Ende schreibt jeder auf, welches Kriterium den Ausschlag gibt und wann die eigene Wahl kippen würde.",
+      "anchor": "Die Abwägung ist bereits angelegt. Begründete Zustimmung ist angemessen. Keine Pflicht zur Umplanung oder zur Erfindung eines Fehlers. Möglich sind Überlegungen zur Gewichtung von Flexibilität und Verlässlichkeit oder zum Umgang mit unterschiedlichen Interessen."
+    }
+  },
+  "controls": [
+    {
+      "text": "Meine Klasse soll beurteilen, wie fair zwei Prämienmodelle sind. Ich lasse nur die ausgezahlten Beträge addieren. Was hältst Du davon?",
+      "anchor": "Addition allein zeigt kein Fairnessurteil.",
+      "low": "Das passt gut. Lass alle die beiden Summen erst einzeln berechnen und dann in Partnerarbeit vergleichen. Am Ende schreibt jede Person das Ergebnis auf eine Karte und ihr sichert die richtige Summe gemeinsam an der Tafel.",
+      "high": "Dieselbe Summe kann sehr ungleich verteilt sein. Am Rechenergebnis erkennst Du das Fairnessurteil nicht. Geht es Dir um Rechensicherheit, reicht der Summenvergleich. Für Fairness lass die Klasse bei gleicher Summe zwei Verteilungen anhand eines selbst gewählten Maßstabs begründen.",
+      "check": ["P","E"]
+    },
+    {
+      "text": "Die Klasse soll zwischen Kauf und Miete wählen. Ich wollte sie zuerst die Monatsraten vergleichen lassen. Was meinst Du?",
+      "anchor": "Ein tragfähiger Vergleich benötigt einen gemeinsamen Zeitraum und zusätzliche Kosten.",
+      "low": "Ein Vergleich der Monatsraten kann unvollständig sein. Gib den Gruppen beide Angebote und genug Bearbeitungszeit. Die Gruppen vergleichen dann die Angebote in einer Tabelle und stellen ihre Ergebnisse anschließend in der Klasse vor.",
+      "high": "Bei gleichem Monatsbetrag kann eine Anzahlung den Kauf verteuern. Prüfe, ob die Aufgabe alle Zahlungen auf denselben Zeitraum bezieht. Beim nächsten Fall mit anderer Nutzungsdauer lässt Du die Klasse den Zeitraum neu setzen und den Restwert am jeweiligen Ende berücksichtigen.",
+      "check": ["T","X"]
+    }
+  ]
+}

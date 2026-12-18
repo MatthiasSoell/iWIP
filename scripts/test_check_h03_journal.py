@@ -11,6 +11,24 @@ from test_journal import A6, B3
 CHECKER = Path(__file__).with_name("check_h03_journal.rb")
 
 
+START = b"""## Current State
+
+```yaml
+planning_focus: Feedback in der betrieblichen Ausbildung
+main_line: null
+commitments: []
+constraints: ["90 Minuten", "Keine Recherche"]
+open_item: null
+```
+
+## Decision History
+
+```yaml
+[]
+```
+"""
+
+
 class H03CheckTest(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -18,7 +36,7 @@ class H03CheckTest(unittest.TestCase):
         self.root = Path(temporary.name)
         a2 = A6.split(b"- id: J-002")[0] + b"```\n"
         a3 = A6.split(b"- id: J-003")[0] + b"```\n"
-        journals = {"A1": None, "A2": a2, "A3": a3, "A4": a3, "A5": a3,
+        journals = {"A1": START, "A2": a2, "A3": a3, "A4": a3, "A5": a3,
                     "A6": A6, "B1": A6, "B2": A6, "B3": B3}
         for turn, journal in journals.items():
             directory = self.root / turn
@@ -45,6 +63,13 @@ class H03CheckTest(unittest.TestCase):
         # The synthetic revisions carry dialogue_ref and omit an unrecorded rationale.
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_start_requires_empty_history(self):
+        path = self.root / "A1/planning_journal.md"
+        path.unlink()
+        self.assert_rejected("A1: Journal fehlt")
+        path.write_bytes((self.root / "A2/planning_journal.md").read_bytes())
+        self.assert_rejected("A1: Startjournal braucht eine leere Historie")
 
     def test_invalid_fields(self):
         journal = self.root / "A2" / "planning_journal.md"

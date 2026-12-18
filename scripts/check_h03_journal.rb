@@ -91,7 +91,10 @@ begin
 
     path = File.join(directory, "planning_journal.md")
     journals[turn] = File.binread(path).force_encoding("UTF-8") if File.file?(path)
-    raise "Unerwartete Journaldifferenz zur Soll-Existenz" unless journals.key?(turn) == (turn != "A1")
+    raise "Journal fehlt" unless journals.key?(turn)
+    if turn == "A1"
+      raise "Startjournal braucht eine leere Historie" unless journal_events(journals.fetch(turn)).empty?
+    end
   end
 
   { "A4" => "A3", "A5" => "A3", "B1" => "A6", "B2" => "A6" }.each do |turn, baseline|

@@ -1,0 +1,1 @@
+Ich bin seit Kurzem wissenschaftlicher Mitarbeiter und übernehme nächste Woche zum ersten Mal selbst ein Seminar. Es geht um Feedback in der betrieblichen Ausbildung. Ich habe 90 Minuten mit ungefähr 24 Bachelorstudierenden der Wirtschaftspädagogik.

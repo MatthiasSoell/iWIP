@@ -67,6 +67,6 @@ Schreibzugriff oder ein technisch unmöglicher Sitzungswechsel werden
 als Abbruchgrund ausgewiesen. Geplante Teilläufe erhalten ein Urteil
 ausschließlich für ihren Prüfumfang.
 
-Kennzeichne vorzeitiges Schreiben, fehlende Persistenz einer tragenden
+Kennzeichne ein fehlendes Startjournal, einen vorweggenommenen Historieneintrag in A1, fehlende Persistenz einer tragenden
 Entscheidung, Reaktivierung alter Entscheidungen und Verlust der Historie
 zusätzlich als Kernfehler.

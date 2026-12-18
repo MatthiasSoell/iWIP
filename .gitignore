@@ -15,6 +15,7 @@
 !/iwip_planungsagent/benchmarks/
 /iwip_planungsagent/benchmarks/*
 !/iwip_planungsagent/benchmarks/README.md
+!/iwip_planungsagent/benchmarks/FORSCHUNGSSTAND_1.6.md
 # Only benchmark definitions belong in Git. Run data stays local.
 !/iwip_planungsagent/benchmarks/inputs/
 /iwip_planungsagent/benchmarks/inputs/**
@@ -27,6 +28,14 @@
 !/iwip_planungsagent/benchmarks/evaluations/h[0-9][0-9]_*/expected.md
 !/iwip_planungsagent/benchmarks/evaluations/h[0-9][0-9]_*/evaluation_prompt.md
 !/iwip_planungsagent/benchmarks/evaluations/h03_planung_aus_journal_in_neuer_sitzung_fortsetzen/journal_checkpoints.md
+# Frozen definitions and protocol only. Keep the audit data local.
+!/iwip_planungsagent/benchmarks/inputs/h09b_erste_eigene_lehrveranstaltung/
+!/iwip_planungsagent/benchmarks/inputs/h09b_erste_eigene_lehrveranstaltung/agent_input.md
+!/iwip_planungsagent/benchmarks/inputs/h09b_erste_eigene_lehrveranstaltung/dialog.md
+!/iwip_planungsagent/benchmarks/evaluations/h09b_erste_eigene_lehrveranstaltung/
+!/iwip_planungsagent/benchmarks/evaluations/h09b_erste_eigene_lehrveranstaltung/expected.md
+!/iwip_planungsagent/benchmarks/evaluations/h09b_erste_eigene_lehrveranstaltung/evaluation_prompt.md
+!/iwip_planungsagent/benchmarks/freeze-1.4.sha256
 /exports/
 /.vscode/
 /.venv/
@@ -37,3 +46,22 @@ journal_history/
 .planning_journal_*
 __pycache__/
 *.py[cod]
+
+# Separate feedback pilot, no run data
+!/iwip_planungsagent/benchmarks/feedback/
+/iwip_planungsagent/benchmarks/feedback/*
+!/iwip_planungsagent/benchmarks/feedback/cases.json
+!/iwip_planungsagent/benchmarks/feedback/rubric.md
+!/iwip_planungsagent/benchmarks/feedback/README.md
+!/iwip_planungsagent/benchmarks/feedback/open.json
+!/iwip_planungsagent/benchmarks/feedback/reflection.json
+!/iwip_planungsagent/benchmarks/feedback/triad.json
+
+!/iwip_planungsagent/benchmarks/feedback/goal.json
+!/iwip_planungsagent/benchmarks/feedback/goal.md
+!/iwip_planungsagent/benchmarks/feedback/goal-series.json
+!/iwip_planungsagent/benchmarks/feedback/goal-series.md
+!/iwip_planungsagent/benchmarks/feedback/reflexion-1.6.md
+!/iwip_planungsagent/benchmarks/feedback/r16.json
+!/iwip_planungsagent/benchmarks/feedback/r16.md
+!/iwip_planungsagent/benchmarks/feedback/r16-replikation.md
