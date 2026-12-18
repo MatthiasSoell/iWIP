@@ -10,9 +10,12 @@ Die Präsentation wird ausschliesslich aus dem finalen Blogartikel abgeleitet.
 Emojis werden gemäß **content_emoji_policy.md** verwendet.
 Prozess, Gates und Finalisierung folgen `core/plan_core.md`.
 
-Die folgenden mediendidaktischen Gestaltungsregeln gelten in diesem Template
-als weiche Heuristiken fuer die Darstellung. Sie geben Orientierung fuer die
-Ausarbeitung, erzeugen aber weder Hard-Fails noch Zwangsverhalten.
+Nur die ausdrücklich als Soft-Heuristiken bezeichneten Empfehlungen
+geben unverbindliche Orientierung. Wesentliche Informationen müssen auch
+ohne Farbe, Emojis oder Bildwahrnehmung verständlich bleiben. Gib
+aussagekräftige Alternativtexte an, bei rein dekorativen Bildern `alt=""`.
+Erkläre komplexe Grafiken im Text. Nutze nachvollziehbare Überschriften,
+zugeordnete Tabellenköpfe und verständliche Link- und Schaltflächennamen.
 
 ---
 
@@ -61,7 +64,7 @@ todos: []
 ---
 ```
 
-Regeln:
+Alle gezeigten Felder außer `todos` sind Pflicht.
 
 - Reveal-Frontmatter enthält ausschließlich präsentationsbezogene Metadaten.
 - Neue GO-Entwuerfe haben `draft: true`. Der Wechsel zu `draft: false` folgt
@@ -69,7 +72,7 @@ Regeln:
 - Fuer Autor:innen ist ausschliesslich `author` zulaessig; `authors` ist nicht erlaubt. Mehrere Autor:innen stehen als Semikolon-getrennter String in `author`.
 - In Reveal-Dateien sind OER-Metadaten strikt verboten.
 - Verboten sind insbesondere: `oer`, `is_oer`, `kind`, `creators`, `publisher`, `license`, `image`, `version`, `status`, `in_language`, `learning_resource_type`, `educational_level`, `audience`, `keywords`, `time_required`, `about`, `rights_exceptions`.
-- `blog` soll auf die veroeffentlichte Blogansicht mit Site-Base zeigen, also auf die veroeffentlichte Blog-URL inkl. baseURL und nicht auf einen technischen Content-Pfad.
+- `blog` muss auf die veroeffentlichte Blogansicht mit Site-Base zeigen, also auf die veroeffentlichte Blog-URL mit Site-Basis als absoluter Pfad oder vollständige URL und nicht auf einen technischen Content-Pfad.
 - Der sichtbare veroeffentlichte Praesentationspfad wird aus der Site-Basis der
   aktuellen Hugo-Projektkonfiguration und der Praesentationsroute abgeleitet.
   Im iWIP-Referenzprojekt ergibt dies
@@ -77,7 +80,7 @@ Regeln:
   `/iWIP/praesentation/widi/<ordner>/`.
 - `aliases` fuehrt den Hugo-Alias relativ zur Site-Base; im Frontmatter steht daher `/praesentation/<bereich>/<ordner>/`, fuer `widi` `/praesentation/widi/<ordner>/`.
 - Sichtbare Links, Buttons und Hinweise verwenden nur den veroeffentlichten Pfad; technische Bundle-Orte und Alias-Semantik bleiben intern.
-- Fuer finale Reveal-Praesentationen ist `pdf_export: true` Standard.
+- Fuer finale Reveal-Praesentationen ist `pdf_export: true` Pflicht.
 - `pdf_filename` steht auf Root-Ebene des Frontmatters und wird standardmaessig aus dem letzten Ordner des technischen Content-Pfads abgeleitet, z. B. `content/praesentation/lehre/bisy/einfuehrung/_index.md` -> `einfuehrung.pdf`.
 - Der uebergeordnete Bereichsordner wie `bisy`, `widi` oder `fortbildung` wird nicht automatisch in `pdf_filename` aufgenommen.
 - Wenn im Reveal-Frontmatter bereits ein `pdf_filename` vorhanden ist, bleibt dieser als manueller Override unveraendert.
@@ -85,19 +88,6 @@ Regeln:
 - Im Repo ist `reveal_hugo.slide_number` die kanonische Schreibweise; `slideNumber` wird fuer neue oder angepasste Reveal-Dateien nicht verwendet.
 - Metadaten müssen kontextspezifisch zur jeweiligen Präsentation ausgefüllt sein (keine Copy-Paste-Werte).
 - Pflichtfelder muessen semantisch gefuellt sein (keine Platzhalterwerte wie `TODO`, `tbd`, `-`, `...`).
-
-## Hinweis zur Steuerung
-
-Die Ableitung, Pruefung und Finalisierung der Praesentation
-erfolgt ausschliesslich gemaess:
-
--> `core/plan_core.md`
-
-Dieses Template definiert nur die Struktur der Praesentation.
-
-## Folienstruktur
-
-Dieses Template definiert nur Frontmatter und Zielstruktur des Reveal-Artefakts.
 
 ## Mediendidaktische Soft-Heuristiken fuer Reveal
 
@@ -107,8 +97,9 @@ Dieses Template definiert nur Frontmatter und Zielstruktur des Reveal-Artefakts.
 - Die Textdichte bleibt gering; typischerweise stehen pro Folie eher drei bis fuenf kurze Einheiten als laengere Fliesstextpassagen.
 - Direkte Anrede auf Folien und in Arbeitsauftraegen steht standardmaessig in der Sie-Form; neutrale wissenschaftliche Formulierungen ohne direkte Anrede bleiben zulaessig.
 - Emojis werden überwiegend konsistent als Funktionsmarker eingesetzt und nicht ohne erkennbare Funktion gehaeuft.
+- 35 bis 45 Wörter pro Inhaltsfolie und eine visuelle Stützfolie je fachlichem Hauptkapitel sind Richtwerte. Kürzere Folien und begründete Abweichungen sind möglich.
 
-### Mindestreihenfolge
+## Mindestreihenfolge
 
 1. Titel
 2. Leitfrage oder Problem
@@ -128,7 +119,7 @@ Dieses Template definiert nur Frontmatter und Zielstruktur des Reveal-Artefakts.
 {{< titleSlide >}}
 ```
 
-Nutze nach Möglichkeit `title_reveal` und `emojis` im Frontmatter.
+Der Titel-Shortcode nutzt `title_reveal` und `emojis` aus dem Frontmatter.
 
 ---
 
@@ -226,7 +217,7 @@ Muster fuer Visualisierungen auf Folien:
 ```
 
 - Jede visuelle Darstellung erhaelt direkt darunter genau eine Quellenzeile als `p class="bild-quelle"`.
-- Ein kurzer Titel als `p class="grafic-title"` direkt darueber ist optional und wird nur verwendet, wenn die Darstellung nicht bereits durch die Folienueberschrift oder den unmittelbaren Kontext eindeutig eingefuehrt ist.
+- Ein kurzer Titel als `p class="grafic-title"` direkt darueber ist erforderlich, wenn die Darstellung nicht bereits durch die Folienueberschrift oder den unmittelbaren Kontext eindeutig eingefuehrt ist.
 - Ein kurzer einleitender Kontextsatz vor Titel und Visualisierung ist optional und wird nur verwendet, wenn die Darstellung erklaerungsbeduerftig ist, z. B. bei komplexen Tabellen, Modellen, Matrizen oder Schaubildern.
 - Einzige Ausnahme: eindeutig als Ablaufplan erkennbare Tabellen innerhalb eines Abschnitts, also direkt unter einer Abschnittsueberschrift eingebettete Tabellen zur zeitlichen oder didaktischen Phasenstruktur mit organisatorischem Zweck. Nur in diesem Fall entfallen `grafic-title` und `bild-quelle`; stattdessen steht direkt ueber der Tabelle genau die knappe Zeile `**Gesamtdauer:** ca. XX Minuten ⏱️`, wobei die Minuten aus den Phasen summiert oder konsistent geschaetzt werden.
 - Die Quellenzeile folgt immer dem Muster `Bildquelle: [Herkunft] · Lizenz: [Lizenzangabe]`.

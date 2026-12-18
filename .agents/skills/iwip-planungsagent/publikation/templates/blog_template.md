@@ -11,9 +11,12 @@ Reveal-Praesentation wird anschließend daraus abgeleitet.
 Emojis werden gemäß **content_emoji_policy.md** verwendet.
 Prozess, Gates und Finalisierung folgen `core/plan_core.md`.
 
-Die folgenden mediendidaktischen Gestaltungsregeln gelten in diesem Template
-als weiche Heuristiken fuer die Darstellung. Sie geben Orientierung fuer die
-Ausarbeitung, erzeugen aber weder Hard-Fails noch Zwangsverhalten.
+Nur die ausdrücklich als Soft-Heuristiken bezeichneten Empfehlungen
+geben unverbindliche Orientierung. Wesentliche Informationen müssen auch
+ohne Farbe, Emojis oder Bildwahrnehmung verständlich bleiben. Gib
+aussagekräftige Alternativtexte an, bei rein dekorativen Bildern `alt=""`.
+Erkläre komplexe Grafiken im Text. Nutze nachvollziehbare Überschriften,
+zugeordnete Tabellenköpfe und verständliche Link- und Schaltflächennamen.
 
 ---
 
@@ -23,7 +26,7 @@ Ausarbeitung, erzeugen aber weder Hard-Fails noch Zwangsverhalten.
 title: ""
 # optional: nur setzen, wenn eine feste URL gewuenscht ist
 # Format wenn gesetzt: nur lowercase + unterstriche (z. B. did_allg_fach)
-slug: ""
+# slug: "beispiel_slug"
 author: ""
 # mehrere Autor:innen als String mit Semikolon, z. B. "Matthias Söll; Max Mustermann"
 date: YYYY-MM-DD
@@ -84,7 +87,8 @@ oer:
     - "<inhaltliches Schlagwort 1>"
     - "<inhaltliches Schlagwort 2>"
     - "<inhaltliches Schlagwort 3>"
-    - "<inhaltliches Schlagwort 4>"
+    - "<didaktisches Schlagwort 4>"
+    - "<didaktisches Schlagwort 5>"
   time_required: "PT90M"
 
   about:
@@ -99,8 +103,10 @@ oer:
   todos: []
 ```
 
-Alle Felder sind verpflichtend, außer `slug` und `oer.todos`. `permalink` ist
-bei `oer.is_oer: true` verpflichtend. Der Wert ist der kanonische Pfad mit
+Alle gezeigten Felder einschließlich der verschachtelten Angaben sind
+auch bei Nicht-OER Pflicht, außer `slug`, `oer.todos` und dem nur für
+`oer.is_oer: true` verpflichtenden `permalink`. Bei Nicht-OER den tatsächlichen
+Rechtestatus abbilden. Für den OER-Permalink gilt die folgende Regel. Der Wert ist der kanonische Pfad mit
 fuehrendem und abschliessendem Schraegstrich, ohne Host, Site-Basis, Query oder
 Fragment, etwa `/blog/oer/blog_agent/` fuer die gebaute URL unter `/iWIP/`.
 Leite den Wert aus der tatsaechlichen Hugo-Route ab und pruefe ihn bei FINAL
@@ -115,11 +121,12 @@ keine Fach- oder OERSI-Metadaten mehr.
 
 Dabei gilt verbindlich:
 
-- `oer.about` enthaelt immer exakt die drei Standard-Fachgebiete aus diesem Template; keine Ableitung aus Tags und keine zusaetzlichen Fachgebiete ohne ausdruecklichen Auftrag.
+- `oer.about` enthaelt immer exakt die drei Standard-Fachgebiete aus diesem Template; keine Ableitung aus Tags und keine zusaetzlichen Fachgebiete zulässig.
 - `description` umfasst 2 bis 3 Saetze, beginnt nicht mit `Dieses Material`, benennt Zielgruppe, Thema und Nutzen bzw. Transfer, vermeidet Methodenaufzaehlungen wie `Input, Diskussion ...` und bleibt fachlich praezise, aber gut lesbar.
 - `summary` ist genau 1 Satz lang, beschreibt den Inhalt praegnant, wiederholt die `description` nicht und bleibt im Zielkorridor von 140 bis 160 Zeichen, spaetestens jedoch 160 Zeichen.
 - `oer.keywords` wird beitragsspezifisch aus dem Inhalt abgeleitet, umfasst 5 bis 8 praezise Schlagwoerter, mischt Themenbegriffe und didaktische Begriffe und vermeidet Fuellwoerter, blinde Duplikate sowie generische Begriffe wie `Unterricht` oder `Lernen` ohne Kontext; `tags` koennen Ausgangspunkt sein, ersetzen die Keywords aber nicht.
 - `oer.learning_resource_type` und `oer.educational_level` sind Arrays aus Objekten mit `id` und `name`; freie String-Werte sind unzulaessig.
+- `oer.publisher.name` lautet immer `SciBlog iWIP`.
 - `oer.image` ist immer absolut auf das Standard-OG-Bild gesetzt.
 - `oer.creators[].affiliation.name` lautet immer `Universität Rostock`; Institutszusaetze sind dort unzulaessig.
 - `description` formuliert den Gegenstand adressatenorientiert und konkret; typische Einstiege sind z. B. "In dieser Veranstaltung...", "Der Beitrag zeigt...", "Lehrkräfte arbeiten hier an..."
@@ -136,31 +143,20 @@ der allgemeinen OER-Lizenz werden als Rechteausnahme sichtbar gekennzeichnet.
 Zusaetzliche Erlaeuterungen, Dateien oder Downloadpakete sind nur erforderlich,
 wenn ihr Fehlen die praktische Nachnutzung relevant erschwert.
 
-## Hinweis zur Steuerung
-
-Alle Uebergaenge, Pruefungen und Finalisierungen erfolgen
-ausschliesslich gemaess:
-
--> `core/plan_core.md`
-
-Dieses Template definiert nur die Struktur des Blog-Artikels.
-
----
-
 ## Verbindlicher Einstiegsblock im Blog-Body (Pflicht)
 
 Direkt nach dem Frontmatter muss immer folgender Block stehen:
 
 ```html
 <div class="top-toggle">
-  <button id="md-copy-btn" title="Markdown kopieren (ohne Bilder)">📑</button>
-  <button onclick="triggerPrint()" title="Blog speichern">📥</button>
+  <button id="md-copy-btn" aria-label="Markdown kopieren (ohne Bilder)" title="Markdown kopieren (ohne Bilder)">📑</button>
+  <button onclick="triggerPrint()" aria-label="Blog speichern" title="Blog speichern">📥</button>
   <button class="iwip_help_btn"
         type="button"
         aria-haspopup="dialog"
         aria-controls="iwip_help_overlay"
         aria-expanded="false"
-        title="Hinweise zur Nutzung">
+        aria-label="Hinweise zur Nutzung" title="Hinweise zur Nutzung">
   ⓘ
   </button>
 </div>
@@ -173,7 +169,7 @@ regulaer bearbeiteten Blog aufgenommen werden, wenn das konkrete Reveal-Ziel
 tatsaechlich vorhanden und veroeffentlicht ist:
 
 ```html
-<button onclick="location.href='<veroeffentlichter-praesentationspfad>'" title="Zur Präsentationsansicht">🖥️</button>
+<button onclick="location.href='<veroeffentlichter-praesentationspfad>'" aria-label="Zur Präsentationsansicht" title="Zur Präsentationsansicht">🖥️</button>
 ```
 
 Pfadregel für einen vorhandenen Präsentationsbutton (verbindlich):
@@ -291,11 +287,11 @@ Agenda-Tabelle anlegen.
 
 | Phase | Inhalt | Ziel | Zeit |
 |:------|:--------|:------|:------:|
-| **1️⃣ ...** | ... | ... | ⏱️ ...<br>Min |
-| **2️⃣ ...** | ... | ... | ⏱️ ...<br>Min |
-| **3️⃣ ...** | ... | ... | ⏱️ ...<br>Min |
-| **4️⃣ ...** | ... | ... | ⏱️ ...<br>Min |
-| **5️⃣ ...** | ... | ... | ⏱️ ...<br>Min |
+| **1. ...** | ... | ... | ⏱️ ...<br>Min |
+| **2. ...** | ... | ... | ⏱️ ...<br>Min |
+| **3. ...** | ... | ... | ⏱️ ...<br>Min |
+| **4. ...** | ... | ... | ⏱️ ...<br>Min |
+| **5. ...** | ... | ... | ⏱️ ...<br>Min |
 
 </div>
 ```

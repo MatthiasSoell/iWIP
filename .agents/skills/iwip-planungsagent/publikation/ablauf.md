@@ -50,40 +50,31 @@ Zieldatei ersetzen.
 
 ## Pflichtdateien und Aktionen je Auftrag
 
-- Bei `BLOG GO` werden `publikation/templates/blog_template.md` und
-  `project_governance/content_emoji_policy.md` geladen. Auf Grundlage des
-  freigegebenen Planungsstands wird `index.md` gemaess Arbeitsfassungsregel
-  erzeugt oder fortgefuehrt. Fehlt eine belastbare Grundlage,
-  ist genau eine Klaerungsfrage zulaessig; andernfalls beginnt die Ausarbeitung
-  ohne weitere Bestaetigungsschleife in publizierbarer Blogsprache.
-- Bei `BLOG FINAL` werden fuer den Blogpfad ausschliesslich `publikation/check.md`,
-  `publikation/templates/blog_template.md`, `publikation/literatur.md`,
-  `publikation/content_emojis_blog.md`, `project_governance/content_emoji_policy.md`,
-  `publikation/low_noise_response_patterns.md` und fuer die formale
-  didaktische Finalpruefung das vollstaendige
-  `references/didaktisches_qualitaetsmodell.md` geladen. Reveal-Template,
-  Reveal-Emoji-Prompt und sonstige Reveal-Produktionsregeln werden nicht geladen.
-- Bei `BLOG GO` und `BLOG FINAL` wird `core/kdm_core.md` zusaetzlich geladen,
-  falls eine mehrdeutige Beitragsart eine Rueckfrage erfordert und KDM noch
-  nicht im Kontext ist.
-- Bei `REVEAL GO` werden `publikation/templates/reveal_template.md` und
-  `project_governance/content_emoji_policy.md` geladen. Ausschliesslich aus
-  dem finalen Blog wird `_index.md` gemaess Arbeitsfassungsregel erzeugt
-  oder fortgefuehrt.
-- Bei `REVEAL FINAL` werden fuer den Reveal-Pfad ausschliesslich
-  `publikation/check.md`, `publikation/templates/reveal_template.md`,
-  `publikation/content_emojis_reveal.md`,
-  `project_governance/content_emoji_policy.md` und
-  `publikation/low_noise_response_patterns.md` geladen. Das vollstaendige
-  DQM, Blog-Template, Literatur-Prompt und Blog-Emoji-Prompt werden nicht geladen.
+Jedes Gate braucht einen eigenen eindeutigen Auftrag nach PLAN.
+GO erstellt oder korrigiert nur den Entwurf. FINAL prüft und übernimmt
+nach CHECK. Bei fehlender belastbarer Grundlage einmal gezielt fragen,
+bei geklärter Grundlage ohne zusätzliche Bestätigungsschleife fortfahren.
 
-Für beide FINAL-Gates gelten die buildfreie Vorprüfung, die geordnete
-Nachbearbeitung und die technische Ergebnisprüfung aus `publikation/check.md`.
-Freigabe erfolgt erst bei bestandenem Endstand.
+Lade für beide Blog-Gates `publikation/templates/blog_template.md`,
+für beide Reveal-Gates `publikation/templates/reveal_template.md`,
+jeweils mit `project_governance/content_emoji_policy.md`.
+Bei klärungsbedürftiger Beitragsart zusätzlich `core/kdm_core.md`.
+Erstelle bei BLOG GO die `index.md` nach freigegebenem Stand, bei
+REVEAL GO die `_index.md` ausschließlich aus dem finalen Blog.
+Beachte bei jeder Korrektur die Arbeitsfassungsregel.
 
-- Bei separat beauftragtem `LITERATUR GO` oder `LITERATUR RECHERCHE GO`
-  lade `publikation/literatur.md` und folge dessen Laderegeln zur separaten
-  Nutzung. Die Arbeitsfassungsregel gilt, es startet kein FINAL-Gate.
+Lade für FINAL zusätzlich `publikation/check.md` und nur den passenden Pfad:
+
+- BLOG FINAL mit `publikation/check_blog.md`, dem vollständigen
+  `references/didaktisches_qualitaetsmodell.md`, `publikation/literatur.md`
+  und `publikation/content_emojis_blog.md`.
+- REVEAL FINAL mit `publikation/check_reveal.md` und
+  `publikation/content_emojis_reveal.md`. Kein vollständiges DQM,
+  keine Blog-Produktionsregeln.
+
+Bei separat beauftragtem `LITERATUR GO` oder `LITERATUR RECHERCHE GO`
+lade `publikation/literatur.md` und folge dessen Laderegeln zur separaten
+Nutzung. Die Arbeitsfassungsregel gilt, es startet kein FINAL-Gate.
 
 Nach erfolgreichem `BLOG FINAL` prueft der Agent verpflichtend den optionalen
 Anschluss an `publikation/blog_wissensbasis.md` und bietet bei relevantem Anschluss

@@ -6,7 +6,12 @@ Bitte zeichne in Blogartikeln des SciBlog iWIP gezielt Inhalts-Emojis mit
 aus, damit sie über den bestehenden Emoji-Toggle (😄 / ⚪) ein- und ausgeblendet werden können.
 
 ## Bearbeitungsbereich
-Bearbeite ausschließlich die aktuell im Workflow erzeugte Blogdatei `index.md`. Keine anderen Blogdateien ändern.
+Bearbeite ausschließlich die temporäre Kopie nach CHECK.
+Erhalte vorhandene Auszeichnungen. Umschließe nur bisher unmarkierte
+Inhalts-Emojis einmal, ohne Verschachtelung. Schütze auch Code,
+URLs, IDs und technische Syntax bytegenau. Vergleiche den Diff mit dem
+Stand unmittelbar vor diesem Schritt. Eine Wiederholung an einer Kopie
+muss bytegleich bleiben. Bei Unklarheit oder Abweichung stoppen.
 
 Die Bearbeitung beginnt unmittelbar nach:
 `{{< oer-meta >}}`
@@ -19,8 +24,7 @@ zulaessigerweise nicht vorhanden ist, endet die Bearbeitung am Dateiende.
 
 ## Fail-closed-Vorbedingung
 
-Vor jeder Mutation muss `{{< oer-meta >}}` in der aktuell bearbeiteten
-`index.md` genau einmal als Einstiegs-Shortcode nach dem Frontmatter stehen.
+Vor jeder Mutation muss `{{< oer-meta >}}` in der temporären Blogkopie genau einmal als Einstiegs-Shortcode nach dem Frontmatter stehen.
 Danach ist genau einer der folgenden Faelle eindeutig zu bestaetigen:
 
 1. **Mit Literaturabschnitt:** Genau ein kanonischer Literaturanker liegt nach

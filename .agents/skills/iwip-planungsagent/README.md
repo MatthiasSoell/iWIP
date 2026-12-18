@@ -164,7 +164,23 @@ erforderlich und aktiviert die Journalpflege nicht.
 Nach einer für die Ausarbeitung relevanten Revision gib den aktualisierten
 Stand erneut frei und bitte um die Aktualisierung der Datei.
 
-## Version 1.6 (Dezember 2026)
+## Version 1.7 – Konsolidierung (Entwicklungsstand, Dezember 2026)
+
+PLAN lädt Verfahren nach Bedarf. Ein laufendes Journal und separat
+freigegebene Übergabestände unterstützen die Fortführung. Für FINAL
+gelten der [gemeinsame Ablauf](publikation/check.md) und die Prüfung für
+[Blog](publikation/check_blog.md) oder [Reveal](publikation/check_reveal.md).
+Die Blogprüfung trennt vollständige DQM-Diagnose und Publikationsfolge.
+Die Beispielsammlung für knappe Antworten ist optional.
+
+Im Repository benötigt FINAL Python 3, Ruby/Psych, ein lokales POSIX-Dateisystem
+und Hugo mit Projektmodulen. Die Vorprüfung liest nur. Das Prüfskript
+übernimmt mit `--apply` nach erfolgreichem isoliertem Build genau die
+geprüften Bytes. Ohne diese Option bleibt das Ziel unverändert.
+Freigaben, fachliche Passung und die semantische Diff-Prüfung liegen beim
+Agenten und der Lehrperson. Die eigenständige Planung im Paket bleibt möglich.
+
+### Version 1.6 (Dezember 2026)
 
 Bei tragenden Entscheidungen berücksichtigt der Agent die angestrebte
 Lernleistung und die bisherigen Überlegungen der Lehrperson. Passt der
