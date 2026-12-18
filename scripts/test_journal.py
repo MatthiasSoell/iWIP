@@ -1,6 +1,7 @@
 """Regression tests for the Skill's journal transaction, using synthetic H03 states."""
 
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -83,6 +84,145 @@ class JournalTest(unittest.TestCase):
 
     def write(self, expected, candidate, *modes):
         return self.cli("write", "--expected", expected, *modes, candidate=candidate)
+
+    def update(self, expected, state, events, *flags):
+        data = json.dumps({"state": state, "append": events}).encode()
+        return self.cli("update", "--expected", expected, *flags, candidate=data)
+
+    def test_partial_revision_and_retry(self):
+        state, history = journal.parse(B3)
+        change = history.pop()
+        del change["id"]
+        original = A6.replace(b"\n", b"\r\n")
+        self.live.write_bytes(original)
+        digest = self.read()[0]
+        summary = self.cli("read", "--summary").stdout
+        self.assertEqual(summary.splitlines()[0].decode(), digest)
+        self.assertNotIn(b"J-001", summary)
+        self.assertEqual(json.loads(summary.split(b"\n", 1)[1])["count"], 3)
+        result = self.update(digest, state, [change], "--archive")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        updated = self.live.read_bytes()
+        self.assertIn(original[original.index(b"- id:"):original.rindex(b"```")], updated)
+        self.assertEqual(journal.parse(updated), journal.parse(B3))
+        self.assertEqual(self.update(digest, state, [change], "--archive").returncode, 1)
+        self.assertEqual(self.update(self.read()[0], state, [], "--archive").stdout, b"unchanged\n")
+        self.assertEqual(self.live.read_bytes(), updated)
+        self.assertEqual([p.read_bytes() for p in self.history.iterdir()], [original])
+
+    def test_standalone_creation_open_resolution_and_reactivation(self):
+        state = dict.fromkeys(journal.STATE)
+        state.update(commitments=[], constraints=[])
+        event = {"date": "2026-12-18", "type": "open", "content": "Dauer?"}
+        with patch.dict(os.environ, PATH=""):
+            self.assertEqual(self.update("missing", state, []).stdout, b"written\n")
+            self.assertEqual(journal.parse(self.live.read_bytes()), (state, []))
+            state["open_item"] = "Dauer?"
+            self.assertEqual(self.update(self.read()[0], state, [event], "--continue").returncode, 0)
+            state.update(open_item=None, constraints=["90 Minuten"])
+            answer = dict(event, type="resolved", refers_to="J-001", content="90 Minuten")
+            self.assertEqual(self.update(self.read()[0], state, [answer], "--continue").returncode, 0)
+            before = self.live.read_bytes()
+            state["constraints"] = []
+            self.assertEqual(self.update(self.read()[0], state, [], "--archive").returncode, 0)
+            after, events = journal.parse(self.live.read_bytes())
+            self.assertEqual(after, state)
+            self.assertEqual(events, journal.parse(before)[1])
+            self.assertEqual([e["id"] for e in events], ["J-001", "J-002"])
+            self.assertEqual((self.history / "session_001.md").read_bytes(), before)
+
+    def test_heading_layout_and_unfenced_yaml(self):
+        old = (b"# Journal\n" + A6.split(b"```yaml")[0] + A6.split(b"```yaml")[1].split(b"```")[0]
+               + b"# Decision History\n### J-001\ndate: 2026-12-18\ntype: decision\ncontent: Test\n")
+        self.live.write_bytes(old)
+        state, events = journal.parse(old)
+        change = dict(type="revision", date="2026-12-18", content="Neu", refers_to=["J-001"])
+        result = self.update(self.read()[0], state, [change], "--continue")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(journal.parse(self.live.read_bytes())[1], events + [dict(change, id="J-002")])
+
+    def test_invalid_full_writes_leave_case_unchanged(self):
+        self.live.write_bytes(A6)
+        digest = self.read()[0]
+        for old, new in [
+            (b"Current State", b"Missing"), (b"Decision History", b"Current State"),
+            (b"open_item: null", b""), (b"open_item: null", b"open_item: []"),
+            (b"open_item: null", b"open_item: null\nopen_item: null"),
+            (b"open_item: null", b"open_item: null\nextra: ok"),
+            (b"  - 90 Minuten", b"  - true"), (b"J-004", b"J-003"), (b"J-004", b"J-005"),
+            (b"type: decision", b"type: other"), (b"date:", b"created:"),
+            (b"2026-11-25", b"2026-02-29"), (b"content:", b"comment:"),
+            (b"dialogue_ref: H03.B3", b"dialogue_ref: ' '"), (b"H03.A6", b"H03.X"),
+            (b"[J-003]", b"[J-004]"), (b"[J-003]", b"J-999"), (b"[J-003]", b"null"),
+            (b"type: revision", b"type: resolved"), (b"J-001, J-002", b"J-002"),
+            (b"  dialogue_ref:", b"  rationale: false\n  dialogue_ref:"),
+            (b"  dialogue_ref:", b"  extra: ok\n  dialogue_ref:"),
+            (b"  dialogue_ref:", b"  date: 2026-11-25\n  dialogue_ref:"),
+        ]:
+            with self.subTest(old=old, new=new):
+                result = self.write(digest, B3.replace(old, new), "--archive")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertEqual(self.live.read_bytes(), A6)
+                self.assertEqual(list(self.case.iterdir()), [self.live])
+        for data in [b"", b"\xff", b"invalid", A6.split(b"- id: J-003")[0] + b"```\n"]:
+            self.assertEqual(self.write(digest, data, "--archive").returncode, 1)
+            self.assertEqual(self.live.read_bytes(), A6)
+            self.assertFalse(self.history.exists())
+
+    def test_invalid_base_and_invalid_additions(self):
+        state, events = journal.parse(A6)
+        invalid = A6.split(b"## Decision History")[1]
+        self.assertEqual(self.write("missing", invalid).returncode, 1)
+        self.assertFalse(self.live.exists())
+        self.live.write_bytes(invalid)
+        digest, raw = self.read()
+        self.assertEqual(raw, invalid)
+        self.assertEqual(self.cli("read", "--summary").returncode, 1)
+        self.assertEqual(self.write(digest, B3, "--archive").returncode, 1)
+        self.assertEqual(self.update(digest, state, [], "--archive").returncode, 1)
+        self.assertEqual(self.live.read_bytes(), invalid)
+        self.live.write_bytes(A6)
+        for additions in [events, [{}], [dict(type="resolved", content="X", date="2026-12-18")],
+                          [dict(type="revision", refers_to=["J-004"], date="2026-12-18", content="X")]]:
+            self.assertEqual(self.update(self.read()[0], state, additions, "--archive").returncode, 1)
+            self.assertEqual(self.live.read_bytes(), A6)
+        self.assertEqual(list(self.case.iterdir()), [self.live])
+
+    def test_parallel_updates(self):
+        self.live.write_bytes(A6)
+        digest = self.read()[0]
+        state, history = journal.parse(A6)
+
+        def attempt(content):
+            event = dict(type="decision", date="2026-12-18", content=content)
+            return self.update(digest, state, [event], "--archive").returncode
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(attempt, ["A", "B"])), [0, 1])
+        events = journal.parse(self.live.read_bytes())[1]
+        self.assertEqual(events[:-1], history)
+        self.assertEqual(events[-1]["id"], "J-004")
+        self.assertEqual([p.read_bytes() for p in self.history.iterdir()], [A6])
+
+    def test_frozen_export_independent_of_journal(self):
+        target = self.case / journal.EXPORT
+        visible = "# Fall\r\nAufgabe: Vergleicht M1 und M2.\r\n[M1](m1.md)".encode()
+        self.assertEqual(self.cli("export-hash").stdout, b"missing\n")
+        self.assertEqual(self.cli("export", "--expected", "missing", candidate=visible).returncode, 0)
+        self.assertEqual(list(self.case.iterdir()), [target])
+        self.assertEqual(target.read_bytes(), visible)
+        digest = self.cli("export-hash").stdout.strip().decode()
+        self.assertEqual(digest, journal.fingerprint(visible))
+        self.assertEqual(self.write("missing", A6).returncode, 0)
+        self.assertEqual(self.write(self.read()[0], B3, "--archive").returncode, 0)
+        self.assertEqual(target.read_bytes(), visible)
+        revised = visible + b"\nEntscheidungstabelle"
+        self.assertEqual(self.cli("export", "--expected", "missing", candidate=revised).returncode, 1)
+        self.assertEqual(target.read_bytes(), visible)
+        self.assertEqual(self.cli("export", "--expected", digest, candidate=revised).returncode, 0)
+        self.assertEqual(target.read_bytes(), revised)
+        self.assertEqual(self.live.read_bytes(), B3)
+        self.assertEqual([p.read_bytes() for p in self.history.iterdir()], [A6])
 
     def test_existing_journal_rejects_missing_or_conflicting_modes(self):
         self.live.write_bytes(A6)

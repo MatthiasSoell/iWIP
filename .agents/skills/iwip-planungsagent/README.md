@@ -97,6 +97,11 @@ Die wichtigsten Dateien und Ordner fuer den Agenten sind:
 Für `/PLAN` genügt der entpackte Skill-Ordner. Die Lehrperson kann den Dialog
 in einem beliebigen Arbeitsverzeichnis führen. Sichere Journalpflege setzt
 Python 3.9+ und ein lokales POSIX-Dateisystem mit Schreibzugriff voraus.
+Das Paket schreibt neue Journale mit `update` als Markdown mit zwei
+YAML-Blöcken in JSON-Schreibweise. Für andere YAML-Schreibweisen in
+bestehenden Journalen braucht die Schreibprüfung zusätzlich Ruby mit
+Psych wie die Repository-Prüfung. Das reine Lesen bleibt möglich.
+Es gibt keine automatische Migration.
 
 - **ChatGPT Work (Desktop):** Öffne den entpackten Agentenordner oder das iWIP-Repository. Im Paket starte mit „Nutze SKILL.md für folgende didaktische Planung …“, im Repository mit „Nutze .agents/skills/iwip-planungsagent/SKILL.md für folgende didaktische Planung …“.
 - **Codex in VS Code:** Öffne das iWIP-Repository und wähle `$iwip-planungsagent`. Der Texteinstieg `/PLAN` wird auch über die Repository-Anweisungen unterstützt. Ein heruntergeladenes Paket kannst Du in einem eigenen Projekt als `.agents/skills/iwip-planungsagent/` ablegen.
@@ -140,7 +145,11 @@ GitHub-Deployment erzeugt oder aus der bisherigen Veröffentlichung übernommen.
 Gib den sichtbaren Planungsstand in Work frei und bitte ausdrücklich darum,
 ihn im benannten Fallordner als `planning_state.md` zu speichern. Darin stehen
 die freigegebenen Aufgaben, Materialien und Quellen für die Ausarbeitung.
-Die Übergabe funktioniert auch ohne Journal.
+Die Übergabe funktioniert auch ohne Journal. Nur das Journal wird laufend
+gepflegt. Der Export bleibt bis zur nächsten beauftragten und freigegebenen
+Speicherung eingefroren. Für den atomaren Export gelten dieselben Python-
+und Dateisystemvoraussetzungen wie für das Journal. Ohne sicheren
+Schreibzugriff erhältst Du kopierbares Markdown.
 
 Öffne anschließend in Codex das iWIP-Repository und gib zum Beispiel ein:
 
