@@ -10,7 +10,7 @@ Diese Regeln definieren, wie KI-Assistenten Änderungen am Projekt durchführen 
 Diese Datei ist KEINE Laufzeit-Steuerlogik.
 Sie gilt nur fuer Entwicklung und QA. Fuer agentische Steuerlogik gelten die
 kanonischen Komponenten `.agents/skills/iwip-planungsagent/core/plan_core.md`,
-`.agents/skills/iwip-planungsagent/core/kdm_core.md`, `.agents/skills/iwip-planungsagent/core/master_agent.md`,
+`.agents/skills/iwip-planungsagent/core/kdm_core.md`,
 `.agents/skills/iwip-planungsagent/core/didaktisches_qualitaetsmodell_core.md` und `.agents/skills/iwip-planungsagent/SKILL.md`.
 
 Ziel ist eine stabile, wartbare Architektur ohne unnötige technische Schulden.
@@ -118,7 +118,9 @@ Relevante Dokumente:
 - .agents/skills/iwip-planungsagent/core/kdm_core.md
 - project_governance/development_workflow.md
 - project_governance/content_emoji_policy.md
-- .agents/skills/iwip-planungsagent/core/master_agent.md
+- .agents/skills/iwip-planungsagent/tasks/journal.md
+- .agents/skills/iwip-planungsagent/tasks/uebergabe.md
+- .agents/skills/iwip-planungsagent/publikation/ablauf.md
 - .agents/skills/iwip-planungsagent/SKILL.md
 - .agents/skills/iwip-planungsagent/publikation/check.md
 - .agents/skills/iwip-planungsagent/publikation/templates/blog_template.md
@@ -170,7 +172,9 @@ Reveal prüfen, wenn betroffen:
 
 - `.agents/skills/iwip-planungsagent/core/plan_core.md`
 - `.agents/skills/iwip-planungsagent/core/kdm_core.md`
-- `.agents/skills/iwip-planungsagent/core/master_agent.md`
+- `.agents/skills/iwip-planungsagent/tasks/journal.md`
+- `.agents/skills/iwip-planungsagent/tasks/uebergabe.md`
+- `.agents/skills/iwip-planungsagent/publikation/ablauf.md`
 - `.agents/skills/iwip-planungsagent/SKILL.md`
 - `.agents/skills/iwip-planungsagent/publikation/check.md`
 - `.agents/skills/iwip-planungsagent/publikation/templates/blog_template.md`

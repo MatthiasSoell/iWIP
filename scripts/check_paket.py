@@ -56,12 +56,14 @@ def check_sources(package):
             raise ValueError(f"Unvollständiger DQM-Beleg: {entry[:60]}")
         authors, year = match.groups()
         # Körperschaften, Einzelautor, Zweierteam oder Kurzform mit et al.
-        first = authors.split(",")[0].rstrip(".")
-        if authors.count(",") > 3:
-            first += " et al."
-        elif " & " in authors:
-            first += " & " + authors.split(" & ")[1].split(",")[0]
-        keys.append(f"{first} ({year})")
+        names = re.findall(r"(?:^|, (?:& )?)([^,]+), [A-Z]\.", authors)
+        if not names:
+            label = authors.rstrip(".")
+        elif len(names) > 2:
+            label = names[0] + " et al."
+        else:
+            label = " & ".join(names)
+        keys.append(f"{label} ({year})")
     curated = re.findall(r"^### (.+)$", index.partition("\n## 5.")[0], re.MULTILINE)
     if not curated or len(set(keys)) != len(keys) or sorted(keys) != sorted(curated):
         raise ValueError(f"Quellenkennungen doppelt oder abweichend: {set(keys) ^ set(curated)}")
@@ -70,18 +72,22 @@ def check_sources(package):
 def check_package(package, repository=None):
     entry = (package / "SKILL.md").read_text(encoding="utf-8")
     check_frontmatter(entry, package.name)
-    start_files = re.findall(r"^- `(core/[^/\n`]+\.md)`$", entry, re.MULTILINE)
-    expected = {
-        "core/plan_core.md", "core/kdm_core.md",
-        "core/didaktisches_qualitaetsmodell_core.md", "core/master_agent.md",
-    }
-    if len(start_files) != len(expected) or set(start_files) != expected:
-        raise ValueError("Der SKILL-Einstieg muss die vier Kerndateien einzeln laden.")
-
-    for filename in ["README.md", "LICENSE.md", *sorted(expected)]:
+    plan = "core/plan_core.md"
+    if f"`{plan}`" not in entry:
+        raise ValueError("Der SKILL-Einstieg muss PLAN laden.")
+    for filename in ["README.md", "LICENSE.md", plan, "scripts/write_journal.py"]:
         check_target(package, filename, package / "SKILL.md")
 
-    check_sources(package)
+    routing = (package / plan).read_text(encoding="utf-8")
+    cores = re.findall(r"^- `(core/[^/\n`]+\.md)`$", routing, re.MULTILINE)
+    if sorted(cores) != ["core/didaktisches_qualitaetsmodell_core.md", "core/kdm_core.md"]:
+        raise ValueError("PLAN muss für den Dialog KDM und DQM einzeln laden.")
+    for component in ("tasks/journal.md", "tasks/uebergabe.md",
+                      "tasks/external_handoff.md", "publikation/ablauf.md"):
+        if f"`{component}`" not in routing:
+            raise ValueError(f"Fehlender Ladeweg in PLAN: {component}")
+    if repository is not None:
+        check_target(repository, "scripts/check_final.py", package / "SKILL.md")
 
     for document in package.rglob("*.md"):
         contents = document.read_text(encoding="utf-8")
@@ -97,6 +103,8 @@ def check_package(package, repository=None):
             if uri.path and not uri.scheme and not uri.netloc:
                 path = (document.parent / unquote(uri.path)).relative_to(package)
                 check_target(package, path, document, directory_allowed=True)
+
+    check_sources(package)
 
 
 if __name__ == "__main__":

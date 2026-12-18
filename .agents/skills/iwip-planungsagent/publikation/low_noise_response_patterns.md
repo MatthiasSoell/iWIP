@@ -5,7 +5,7 @@ Kontext: sichtbare Antwortoberflaeche des Agenten
 Diese Datei buendelt praktische Heuristiken, Kurztemplates und Beispiele fuer sichtbare Antworten.
 Sie fuehrt keine eigene Steuerlogik ein.
 Massgeblich bleiben `core/plan_core.md`,
-`core/kdm_core.md`, `core/master_agent.md`,
+`core/kdm_core.md`, `publikation/ablauf.md`,
 `SKILL.md` und `publikation/check.md`.
 
 ---

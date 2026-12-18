@@ -20,7 +20,16 @@ CORE = ROOT / ".agents/skills/iwip-planungsagent/core"
 BUNDLED = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 
 
-def instructions(ref=None):
+def instructions(ref=None, *, journal=False):
+    plan = source(CORE / "plan_core.md", ref)
+    if "tasks/journal.md" in plan:
+        parts = [plan, source(CORE / "kdm_core.md", ref),
+                 source(CORE / "didaktisches_qualitaetsmodell_core.md", ref)]
+        if journal:
+            parts.append(source(CORE.parent / "tasks/journal.md", ref))
+        return "Arbeite im PLAN-Modus. Die drei Kerndateien sind vollständig geladen.\n\n" + "\n\n".join(parts)
+
+    # Historische Vergleichsstände behalten ihren exakten Instruktionstext.
     names = ("plan_core", "kdm_core", "master_agent", "didaktisches_qualitaetsmodell_core")
     return "Arbeite im PLAN-Modus. Die vier Kerndateien sind vollständig geladen.\n\n" + "\n\n".join(
         source(CORE / (name + ".md"), ref) for name in names)
@@ -330,8 +339,8 @@ def usage(path):
 
 def run(args, folder, case="H04", repetition=1, ref=None):
     turns = prompts(case)
-    config = instructions(ref) if args.condition != "baseline" else ""
     mode = {"H01": "read", "H02": "read", "H03": "write", "T03": "write", "T04": "write"}.get(case, "dialog")
+    config = instructions(ref, journal=mode == "write") if args.condition != "baseline" else ""
     helper = source(HELPER, ref) if mode == "write" else ""
     if case in ("H01", "H02"):
         config += "\nTestarbeitsbereich: Nur die genannte Falltextdatei lesen. Keine weiteren Dateizugriffe."
@@ -505,7 +514,7 @@ def reuse_dialog(args, previous, folder, case):
             or m["model_requested"] != args.model or m["effort"] != args.effort
             or m["completed"] != len(prompts(case))
             or [t["user"] for t in dialog] != prompts(case)
-            or not (previous / "context.md").read_text().startswith(instructions())
+            or not (previous / "context.md").read_text().startswith(instructions(journal=m["mode"] == "write"))
             or (case in TECH and case != "H01" and m["helper_sha256"] != digest(HELPER.read_text()))
             or (case in ("H01", "H02") and (previous / "agent_input.md").read_bytes()
                 != (case_folder(case) / "agent_input.md").read_bytes())

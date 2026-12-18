@@ -10,18 +10,6 @@ weiterhin den didaktischen beziehungsweise kommunikativen Zweck und die
 fachlich unverzichtbaren Anforderungen; die spezialisierte Ausfuehrung gehoert
 nicht zu diesem Task.
 
-## Aktivierung
-
-Der Task wird nur geladen, wenn:
-
-- die Lehrperson ausdruecklich eine Uebergabespezifikation oder einen Prompt
-  fuer eine externe Spezialleistung verlangt oder
-- die Lehrperson einen zuvor von KO-PLAN knapp vorgeschlagenen externen Einsatz
-  konkret weiterverfolgt.
-
-Ein blosser Vorschlag aktiviert den Task nicht. Ohne konkrete Weiterverfolgung
-entsteht kein vollstaendiger Handoff-Prompt.
-
 ## Handoff-Informationen
 
 Leite aus dem vorhandenen Arbeitsstand nur die fuer die Ausfuehrung notwendigen

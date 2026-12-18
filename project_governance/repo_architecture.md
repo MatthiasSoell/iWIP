@@ -32,7 +32,9 @@ Der SciBlog iWIP basiert auf folgenden Kerntechnologien:
 
 Daneben enthaelt dasselbe Repository den deklarativen wirtschaftsdidaktischen
 Planungsagenten. Seine kanonischen Laufzeitkomponenten liegen derzeit in
-`.agents/skills/iwip-planungsagent/`. Die öffentlichen Benchmarkdefinitionen
+`.agents/skills/iwip-planungsagent/`. SKILL führt zu PLAN. PLAN lädt für den Dialog KDM und DQM,
+bei Bedarf Journal und Übergabe unter `tasks/` sowie den Publikationsablauf
+unter `publikation/ablauf.md` relativ zum Paket. Die öffentlichen Benchmarkdefinitionen
 und Bewertungsmaterialien sind in `iwip_planungsagent/benchmarks/` versioniert.
 Testläufe, Entwicklungsprotokolle und Rohdaten liegen unter dem
 Git-ignorierten `iwip_planungsagent/entwicklung/`. Die technische Paketprüfung liegt in
@@ -329,7 +331,7 @@ Dateinamen im Repository verwenden `snake_case`.
 
 Beispiele:
 
-- master_agent.md
+- plan_core.md
 - blog_template.md
 - reveal_template.md
 - content_emoji_policy.md

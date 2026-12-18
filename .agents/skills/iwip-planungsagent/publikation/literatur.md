@@ -17,7 +17,7 @@ Dieses Werkzeug bleibt als eigenständiger Prompt optional nutzbar. Der Modus `L
 - `REVEAL FINAL` fuehrt keine eigene Literatur-Recherche aus und bleibt unveraendert.
 - Reveal uebernimmt seine Literatur weiterhin ausschliesslich aus dem finalen Blog.
 
-Dieser Prompt fuehrt keine eigene Steuerlogik ein und veraendert den Hauptablauf nicht ausserhalb der im PLAN-Core beschriebenen Integration von `LITERATUR GO` in `BLOG FINAL`.
+Dieser Prompt fuehrt keine eigene Steuerlogik ein und veraendert den Hauptablauf nicht ausserhalb der in `publikation/ablauf.md` beschriebenen Integration von `LITERATUR GO` in `BLOG FINAL`.
 
 ---
 
@@ -45,9 +45,9 @@ Nicht erlaubt sind:
 
 Innerhalb von `BLOG FINAL` bearbeite ausschliesslich die temporaere Fassung
 des in der Vorpruefung geprueften Blogbeitrags. Bei separatem Aufruf beider
-Literaturmodi lade den PLAN-Core und `publikation/templates/blog_template.md`.
+Literaturmodi lade den PLAN-Core, `publikation/ablauf.md` und `publikation/templates/blog_template.md`.
 Bestimme den Beitrag aus dem Auftrag und verwende die Arbeitsfassungsregel
-des PLAN-Core einschliesslich der Basispruefsumme. Ist die Beitragsart
+aus `publikation/ablauf.md` einschliesslich der Basispruefsumme. Ist die Beitragsart
 mehrdeutig und fuer die Literaturpflicht relevant, lade fuer die
 Klaerungsfrage auch `core/kdm_core.md`. Ist das Ziel unklar, stelle genau
 eine kurze Rueckfrage. Der separate Aufruf erteilt keine FINAL-Freigabe.
@@ -189,4 +189,4 @@ des Bearbeitungsschritts insbesondere diese Punkte zu pruefen:
 10. Im Modus `LITERATUR RECHERCHE GO` nur plausibilisierte und stabile Recherchelinks uebernommen.
 
 Dieser Schritt startet keinen Hugo-Build. Der abschliessende Build gehoert
-ausschliesslich dem FINAL-Ablauf im PLAN-Core.
+ausschliesslich dem FINAL-Ablauf in `publikation/check.md`.

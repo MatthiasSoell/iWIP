@@ -79,7 +79,9 @@ Wenn Änderungen an folgenden Dateien erfolgen, ist zusätzlich eine direkte Val
 - `.agents/skills/iwip-planungsagent/core/plan_core.md`
 - `.agents/skills/iwip-planungsagent/core/kdm_core.md`
 - `.agents/skills/iwip-planungsagent/core/didaktisches_qualitaetsmodell_core.md`
-- `.agents/skills/iwip-planungsagent/core/master_agent.md`
+- `.agents/skills/iwip-planungsagent/tasks/journal.md`
+- `.agents/skills/iwip-planungsagent/tasks/uebergabe.md`
+- `.agents/skills/iwip-planungsagent/publikation/ablauf.md`
 - `.agents/skills/iwip-planungsagent/SKILL.md`
 - `.agents/skills/iwip-planungsagent/publikation/check.md`
 - `.agents/skills/iwip-planungsagent/publikation/templates/blog_template.md`

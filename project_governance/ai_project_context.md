@@ -21,10 +21,10 @@ Content structure:
 
 Agent structure:
 - AGENTS.md → entry point for repository instructions
-- .agents/skills/iwip-planungsagent/core/plan_core.md and kdm_core.md → process and dialog cores
-- .agents/skills/iwip-planungsagent/core/master_agent.md and didaktisches_qualitaetsmodell_core.md → role and didactic quality core
+- .agents/skills/iwip-planungsagent/core/plan_core.md and kdm_core.md → process, role and dialog cores
+- .agents/skills/iwip-planungsagent/core/didaktisches_qualitaetsmodell_core.md → didactic quality and diagnosis
 - .agents/skills/iwip-planungsagent/SKILL.md → normal planning entry point
-- templates, final checks, full DQM and external handoff → loaded only when required by PLAN-Core
+- journal, transfer, publication workflow, templates, final checks, full DQM and external handoff → loaded only when required by PLAN-Core
 - iwip_planungsagent/benchmarks/ → versioned public test definitions and evaluation material
 - iwip_planungsagent/entwicklung/ → local, ignored development history, benchmark runs and raw data; never normal runtime context
 - iwip_planungsagent/publikation/ → local, ignored working copies for revisions of published content
@@ -88,7 +88,7 @@ J --> K2[OER Materials]
 J --> K3[Reveal Presentations]
 
 L --> L1[PLAN and KDM Cores]
-L --> L2[DQM and Master Agent]
+L --> L2[DQM Core]
 L --> L3[Lazy Production Tasks]
 
 M --> M1[iwip_planungsagent/benchmarks<br>versioned test definitions]

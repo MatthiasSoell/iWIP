@@ -20,7 +20,7 @@ keine eigene Steuerlogik ein.
 ## Gate-spezifischer Ladepfad
 
 Die verbindliche Dateiauswahl fuer `BLOG FINAL` und `REVEAL FINAL` steht in
-`core/plan_core.md`.
+`publikation/ablauf.md`.
 
 ## Aufgabe
 
@@ -36,12 +36,12 @@ genannten Dateien.
 ## Verbindlicher FINAL-Ablauf
 
 1. Bestimme Zieldatei und vorliegenden Bearbeitungsstand nach der
-   Arbeitsfassungsregel im PLAN-Core. Verwende eine vorhandene Arbeitsfassung
+   Arbeitsfassungsregel in `publikation/ablauf.md`. Verwende eine vorhandene Arbeitsfassung
    mitsamt Pruefsumme der Zieldatei. Halte die Inhaltspruefsummen der
    Zieldatei und der geprueften Arbeitsfassung fest. Fuehre die buildfreie
    Vorpruefung am Bearbeitungsstand durch, einschliesslich gueltigem
    Frontmatter mit booleschem `draft`. Beim Blog gehoert der Abgleich mit
-   der freigegebenen Planungsgrundlage gemaess PLAN-Core zur Vorpruefung.
+   der freigegebenen Planungsgrundlage gemäß `publikation/ablauf.md` zur Vorpruefung.
 2. Nach bestandener Vorpruefung kopiere den geprueften Stand in eine
    temporaere Markdown-Datei ausserhalb der Hugo-Quellen.
    Beim Blog folgt dort `LITERATUR GO` fuer das gepruefte Zielartefakt,

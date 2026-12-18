@@ -1,18 +1,9 @@
 # Didaktisches Qualitätsmodell – Core
 
-Scope: Kompakter didaktischer Referenz- und Diagnoserahmen für normale PLAN-Aufgaben
-
-Dieser Core erhält die entscheidungsrelevanten Heuristiken des vollständigen
-didaktischen Qualitätsmodells. Das vollständige
-`references/didaktisches_qualitaetsmodell.md` bleibt als vertiefende DQM Reference
-erhalten.
-
-Der DQM-Core bewertet die didaktische Tragfähigkeit einer Planung. Er definiert
-keine Prozesssteuerung, Dialogform, Freigabe oder Lehrpersonenentscheidung.
-Prozess, Routing und Freigaben folgen dem PLAN-Core; Dialog-, Interventions-
-und Entscheidungsqualität dem KDM-Core. Der didaktische Planungsagent
-konkretisiert Rolle, Kommunikation und didaktische Textarbeit innerhalb dieser
-Architektur.
+Nutze die Leitdimensionen im Dialog implizit und profilsensitiv zur
+Beurteilung von Spannungen und Alternativen. Die Kohärenzprüfung ist
+verbindlich. Beispiele veranschaulichen mögliche Befunde und sind keine
+Pflichtliste. Blogartikel als Projektquellen haben keinen Vorrang vor dem DQM.
 
 ## 1. Grundlogik
 

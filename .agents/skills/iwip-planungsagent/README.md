@@ -80,10 +80,12 @@ Die wichtigsten Dateien und Ordner fuer den Agenten sind:
 | Datei oder Bereich | Rolle |
 |---|---|
 | `core/plan_core.md` | Prozess, Routing, Gates und Lazy Loading |
-| `core/kdm_core.md` | Dialog-, Interventions- und Entscheidungsqualitaet |
+| `core/kdm_core.md` | Rolle, Dialog-, Interventions- und Entscheidungsqualitaet |
 | `core/didaktisches_qualitaetsmodell_core.md` | didaktische Qualitaet und Diagnose |
-| `core/master_agent.md` | Rolle, Kommunikation und didaktische Textarbeit innerhalb der Architektur |
-| `SKILL.md` | Einstieg und Routing fuer den Planungsdialog |
+| `tasks/journal.md` | Anlage, Pflege, Wiederaufnahme und Sitzungsarchiv |
+| `tasks/uebergabe.md` | Import und Speicherung freigegebener Planungsstände |
+| `publikation/ablauf.md` | Freigabeabgleich, Arbeitsfassungen und Pflichtdateien je Gate |
+| `SKILL.md` | Auftragserkennung, Pfade und Einstieg über PLAN |
 | `scripts/write_journal.py` | Atomare Journalpflege mit Sicherung beim Wiedereinstieg |
 | `publikation/check.md` | Pruefablauf und Ausgabeformat fuer Finalpruefungen |
 | `publikation/templates/` | Vorlagen fuer Blog- und Reveal-Artefakte |
