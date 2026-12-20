@@ -16,6 +16,7 @@
 /iwip_planungsagent/benchmarks/*
 !/iwip_planungsagent/benchmarks/README.md
 !/iwip_planungsagent/benchmarks/FORSCHUNGSSTAND_1.6.md
+!/iwip_planungsagent/benchmarks/FORSCHUNGSSTAND_1.7.md
 # Only benchmark definitions belong in Git. Run data stays local.
 !/iwip_planungsagent/benchmarks/inputs/
 /iwip_planungsagent/benchmarks/inputs/**
